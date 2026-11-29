@@ -1,5 +1,6 @@
 #pragma once
 #include "../../lib/engine/Engine.hpp"
+#include "camera.hpp"
 
 class Game : public Engine {
 public:

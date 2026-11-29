@@ -2,7 +2,7 @@
 #define M_PI 3.14159265358979323846
 
 struct Parameters{
-    static constexpr int game_width = 1280;
+    static constexpr int game_width = 720;
     static constexpr int game_height = 720;
     static constexpr float tile_size = 40.0f;
     static constexpr char const* level_1 = "resources/levels/level_1.txt";

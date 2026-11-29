@@ -1,55 +1,91 @@
-project(RockPaperScissors)
 cmake_minimum_required(VERSION 3.11)
+
+project(RockPaperScissors)
 
 # Require modern C++
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 #### Setup Directories ####
-#Main output directory
-SET(OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/")
-# Ouput all DLLs from all libs into main build folder
-SET(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${OUTPUT_DIRECTORY})
+
+set(OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${OUTPUT_DIRECTORY}")
+
+foreach(CONFIG ${CMAKE_CONFIGURATION_TYPES})
+    string(TOUPPER "${CONFIG}" CONFIG_UPPER)
+
+    set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_${CONFIG_UPPER}
+        "${OUTPUT_DIRECTORY}/${CONFIG}"
+    )
+endforeach()
 
 #### Add External Dependencies ####
+
+# SFML
 add_subdirectory("lib/SFML")
-set(SFML_INCS "lib/SFML/include")
-link_directories("${CMAKE_BINARY_DIR}/lib/SFML/lib")
+set(SFML_INCS "${PROJECT_SOURCE_DIR}/lib/SFML/include")
 
+# Box2D
+set(BUILD_SHARED_LIBS ON CACHE BOOL "Build shared libraries" FORCE)
 add_subdirectory("lib/box2d")
-set(B2D_INCS "lib/box2d/include")
-link_directories("${CMAKE_BINARY_DIR}/lib/box2d/lib")
+set(B2D_INCS "${PROJECT_SOURCE_DIR}/lib/box2d/include")
 
-#### Engine ####
+# Engine
+
 add_library(engine STATIC
-    lib/engine/game_system.cpp 
-    lib/engine/renderer.cpp 
+    lib/engine/game_system.cpp
+    lib/engine/renderer.cpp
     lib/engine/ecm.cpp
     lib/engine/physics.cpp
+    src/game/camera.cpp
+    src/game/map.cpp
 )
-target_include_directories(engine INTERFACE lib/engine ${SFML_INCS} ${B2D_INCS})
-target_link_libraries(engine sfml-graphics box2d)
 
-#### executable ####
+target_include_directories(engine
+    PUBLIC
+        lib/engine
+        ${SFML_INCS}
+        ${B2D_INCS}
+)
+
+target_link_libraries(engine
+    PUBLIC
+        sfml-graphics
+        box2d
+)
+
+#### Executable ####
+
 add_executable(RockPaperScissors
-    src/main.cpp 
+    src/main.cpp
     src/game/scenes.cpp
     src/game/graphics_cmps.cpp
     src/game/ctrl_cmps.cpp
-
 )
 
-target_include_directories(RockPaperScissors PRIVATE ${SFML_INCS} lib/engine)
-target_link_libraries(RockPaperScissors sfml-graphics engine)
-set_target_properties(RockPaperScissors 
+target_include_directories(RockPaperScissors
+    PRIVATE
+        ${SFML_INCS}
+        lib/engine
+)
+
+target_link_libraries(RockPaperScissors
+    sfml-graphics
+    engine
+)
+
+set_target_properties(RockPaperScissors
     PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY
-    ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/$(Configuration)
+    "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/$(Configuration)"
 )
 
-add_custom_target(copy_resources ALL COMMAND ${CMAKE_COMMAND} 
-  -E copy_directory
-    "${PROJECT_SOURCE_DIR}/resources"
-    ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/resources
+# Copy Resources
+
+add_custom_target(copy_resources ALL
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${PROJECT_SOURCE_DIR}/resources"
+        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/resources"
 )
 
 add_dependencies(RockPaperScissors copy_resources)

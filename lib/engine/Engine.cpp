@@ -3,6 +3,7 @@
 Engine::Engine(sf::VideoMode res, const char* name)
   : pWindow(res, name) {};
 
+
 void Engine::close() {
   pWindow.close();
 }

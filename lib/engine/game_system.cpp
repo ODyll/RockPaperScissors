@@ -23,6 +23,24 @@ void GameSystem::start(unsigned int width, unsigned int height,
         clean();
         return;
       }
+      else if (event.type == sf::Event::Resized) {
+          sf::Vector2u size = window.getSize();
+          // check aspect ratio
+          float  heightRatio = (float)height / width;
+          float  widthRatio = (float)width / height;
+          // adapt the resized window to the proper aspect ratio
+          if (size.y * widthRatio <= size.x)
+          {
+              size.x = size.y * widthRatio;
+          }
+          else if (size.x * heightRatio <= size.y)
+          {
+              size.y = size.x * heightRatio;
+          }
+          // set the new size
+          window.setSize(size);
+      }
+
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape)) {
       window.close();
@@ -32,7 +50,7 @@ void GameSystem::start(unsigned int width, unsigned int height,
     _render();
     sf::sleep(sf::seconds(time_step));
     //Wait for Vsync
-    window.display();           
+    window.display(); 
   }
   window.close();
   clean();

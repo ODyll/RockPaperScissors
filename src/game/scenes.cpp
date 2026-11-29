@@ -3,6 +3,8 @@
 #include "renderer.hpp"
 #include "graphics_cmps.hpp"
 #include "ctrl_cmps.hpp"
+#include <iostream>
+#include "camera.hpp"
 
 using gs = GameSystem;
 using param = Parameters;
@@ -23,6 +25,8 @@ void MenuScene::unload() {}
 
 
 void PlayScene::load() {
+
+    // Create player
     player_texture = std::make_shared<sf::Texture>();
     player_texture->loadFromFile("resources/monke.jpg");
 
@@ -33,6 +37,16 @@ void PlayScene::load() {
     s->set_texure(player_texture);
 
     player->add_component<KeyboardMovementComponent>();
+
+    sf::Image mapImage;
+
+    if (!mapImage.loadFromFile("resources/map test.png"))
+    {
+        std::cout << "Failed to load map sprite";
+        return;
+    }
+
+    _map.CreateFromImage(mapImage);
 }
 
 void PlayScene::unload() {
@@ -40,8 +54,38 @@ void PlayScene::unload() {
 
 void PlayScene::update(const float& dt) {
     Scene::update(dt);
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::R))
+    {
+        if (!_map.cameraPoints.empty())
+        {
+            _camera.setPosition(_map.cameraPoints[currentCameraCenterPoint]);
+
+            currentCameraCenterPoint++;
+
+            if (currentCameraCenterPoint >= _map.cameraPoints.size())
+            {
+                currentCameraCenterPoint = 0;
+            }
+        }
+    }
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::W) && _camera.position.y > 0.f)
+        _camera.move(0.f, -720.f + _map.cellSize);
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::S) && _camera.position.y < 720.f)
+        _camera.move(0.f, 720.f - _map.cellSize);
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::A) && _camera.position.x > 0.f)
+        _camera.move(-720.f + _map.cellSize, 0.f);
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::D) && _camera.position.x < 720.f)
+        _camera.move(720.f - _map.cellSize, 0.f);
 }
 
 void PlayScene::render() {
+
+    _map.Draw();
+
     Scene::render();
 }

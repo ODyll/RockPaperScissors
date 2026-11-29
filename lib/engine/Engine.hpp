@@ -15,6 +15,6 @@ protected:
 
   bool pollEvent(sf::Event& e);
 
-private:
+protected:
   sf::RenderWindow pWindow;
 };
