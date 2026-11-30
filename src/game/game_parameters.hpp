@@ -12,6 +12,5 @@ struct Parameters{
     static constexpr float gravity = 1200.f;
     static constexpr float player_speed = 500.f;
     static constexpr float cell_size = 37.8947368421;
-    static constexpr float player_size = cell_size * 1.99
-        ;
+    static constexpr float player_size = cell_size * 1.99;
 };

@@ -34,7 +34,11 @@ bool PhysicsComponent::valid_move(const sf::Vector2f& pos) {
         _map->isSolid({ centre.x - radius, centre.y - radius }) ||
         _map->isSolid({ centre.x + radius, centre.y - radius }) ||
         _map->isSolid({ centre.x - radius, centre.y + radius }) ||
-        _map->isSolid({ centre.x + radius, centre.y + radius })
+        _map->isSolid({ centre.x + radius, centre.y + radius }) ||
+        _map->isSolid({ centre.x, centre.y - radius }) ||
+        _map->isSolid({ centre.x, centre.y + radius }) ||
+        _map->isSolid({ centre.x - radius, centre.y }) ||
+        _map->isSolid({ centre.x + radius, centre.y })
         ) {
         return false;
     }
