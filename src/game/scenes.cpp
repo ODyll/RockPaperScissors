@@ -33,6 +33,7 @@ void MenuScene::load() {
 	}
 
 	auto title_ent = make_entity();
+
 	auto title_comp = title_ent->add_component<TextComponent>(
 		*font,
 		"RockPaperScissors",

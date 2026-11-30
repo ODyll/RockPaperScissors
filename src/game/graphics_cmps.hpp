@@ -59,15 +59,30 @@ public:
 							 const sf::Font& font,
 							 const std::string& content = "Placeholder",
 							 int fontSize = 32,
-							 sf::Color color = sf::Color::White)
+							 sf::Color color = sf::Color::White,
+							 float x = 0.f,
+							 float y = 0.f,
+							 bool centered = false)
 		: Component(parent), text(std::make_shared<sf::Text>()){
 		text->setFont(font);
 		text->setString(content);
 		text->setCharacterSize(fontSize);
 		text->setFillColor(color);
+
+		setPos(x, y, centered);
 	}
 
 	void update(const float& dt) override {};
 
 	void render() override;
+
+private:
+	void setPos(float x, float y, bool isCentered) {
+		if (isCentered) {
+			sf::FloatRect bounds = text->getLocalBounds();
+			text->setOrigin(bounds.left + bounds.width / 2.f, bounds.top + bounds.height / 2.f);
+		}
+
+		text->setPosition(sf::Vector2f(x, y));
+	}
 };
