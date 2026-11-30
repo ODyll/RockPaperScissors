@@ -81,6 +81,7 @@ void PlayScene::load() {
 
 	sf::Image mapImage;
 
+	// Change map here
 	if (!mapImage.loadFromFile("resources/map test.png"))
 	{
 		std::cout << "Failed to load map sprite";

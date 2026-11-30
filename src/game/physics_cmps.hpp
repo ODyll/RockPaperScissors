@@ -1,6 +1,7 @@
 #pragma once
 #include "ecm.hpp"
 #include "map.hpp"
+#include "game_parameters.hpp"
 
 // A component to control physics
 class PhysicsComponent : public Component {
@@ -8,6 +9,10 @@ protected:
 	float _velocity_y = 0.0f;
 	Map* _map;
 	bool valid_move(const sf::Vector2f&);
+
+	int maxJumps = Parameters::maxJumps;
+	int remainingJumps = maxJumps;
+
 public:
 	// Player jump
 	void jump();
