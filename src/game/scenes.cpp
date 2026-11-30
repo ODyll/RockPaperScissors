@@ -71,8 +71,7 @@ void PlayScene::load() {
 	player_texture->loadFromFile("resources/monke.jpg");
 
 	std::shared_ptr<Entity> player = make_entity();
-	player->set_position(sf::Vector2f(param::game_width / 2.f, param::game_height / 2.f));
-
+	player->set_position(sf::Vector2f(9.5 * _map.cellSize, 4.5 * _map.cellSize));
 	auto s = player->add_component<SpriteComponent>();
 	s->set_texure(player_texture);
 	s->get_sprite().setOrigin(player_texture->getSize().x / 2.f, player_texture->getSize().y / 2.f);

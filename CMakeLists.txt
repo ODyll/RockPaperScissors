@@ -57,7 +57,7 @@ target_link_libraries(engine
 
 #### Executable ####
 
-add_executable(RockPaperScissors
+add_executable(RockPaperScissors WIN32
     src/main.cpp
     src/game/scenes.cpp
     src/game/graphics_cmps.cpp
@@ -74,6 +74,7 @@ target_include_directories(RockPaperScissors
 target_link_libraries(RockPaperScissors
     sfml-graphics
     engine
+    sfml-main
 )
 
 set_target_properties(RockPaperScissors
