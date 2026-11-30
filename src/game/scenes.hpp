@@ -22,6 +22,20 @@ private:
     // std::shared_ptr<TextComponent> options;
 };
 
+class EndingScene : public Scene {
+public:
+    EndingScene() = default;
+    void update(const float& dt) override;
+    void render() override;
+    void load() override;
+    void unload() override;
+
+private:
+    std::shared_ptr<sf::Font> font;
+    // std::shared_ptr<sf::Font> subFont;
+    std::shared_ptr<TextComponent> title;
+    // std::shared_ptr<TextComponent> options;
+};
 
 class PlayScene : public Scene {
 public:

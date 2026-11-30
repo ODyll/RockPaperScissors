@@ -131,3 +131,59 @@ void PlayScene::render() {
 
 	Scene::render();
 }
+
+// Handles Main Menu Scene Logic
+void EndingScene::update(const float& dt) {
+	Scene::update(dt);
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Enter)) {
+		gs::set_active_scene(Scenes::play);
+	}
+}
+
+void EndingScene::render() {
+	Scene::render();
+}
+
+void EndingScene::load() {
+	font = std::make_shared<sf::Font>();
+	if (!font->loadFromFile("resources/PolandCannedIntoKaito.ttf")) {
+		std::cerr << "Cannot find font file\n";
+		return;
+	}
+
+	auto title_ent = make_entity();
+	auto title_comp = title_ent->add_component<TextComponent>(
+		*font,
+		"RockPaperScissors",
+		50,
+		sf::Color::White,
+		param::game_width / 2.f,
+		45,
+		true
+	);
+
+	auto text_ent = make_entity();
+	auto text_comp = text_ent->add_component<TextComponent>(
+		*font,
+		"Game Over!",
+		45,
+		sf::Color::Red,
+		param::game_width / 2.f,
+		param::game_height / 2.f,
+		true
+	);
+
+	auto prompt_ent = make_entity();
+	auto prompt_comp = prompt_ent->add_component<TextComponent>(
+		*font,
+		"Press enter to start...",
+		35,
+		sf::Color::White,
+		param::game_width / 2.f,
+		param::game_height - 45,
+		true
+	);
+}
+
+void EndingScene::unload() {}
