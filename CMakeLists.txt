@@ -74,8 +74,11 @@ target_include_directories(RockPaperScissors
 target_link_libraries(RockPaperScissors
     sfml-graphics
     engine
-    sfml-main
 )
+
+if (WIN32)
+    target_link_libraries(RockPaperScissors sfml-main)
+endif()
 
 set_target_properties(RockPaperScissors
     PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY
