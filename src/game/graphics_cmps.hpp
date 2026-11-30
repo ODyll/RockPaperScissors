@@ -15,6 +15,7 @@
 //    explicit Component(Entity *const p);
 // };
 
+// Component used to create shapes
 class ShapeComponent : public Component {
 public:
 	ShapeComponent() = delete;
@@ -33,7 +34,7 @@ protected:
 	std::shared_ptr<sf::Shape> _shape;
 };
 
-
+// Component used to create sprites
 class SpriteComponent : public Component {
 protected:
 	std::shared_ptr<sf::Sprite> _sprite;
@@ -51,6 +52,7 @@ public:
 	void set_texure(std::shared_ptr<sf::Texture> tex);
 };
 
+// Component used to create text on the screen
 class TextComponent : public Component {
 public:
 	std::shared_ptr<sf::Text> text;

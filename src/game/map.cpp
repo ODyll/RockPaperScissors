@@ -5,7 +5,7 @@
 
 Map::Map(float cellSize) : cellSize(cellSize), grid()
 {
-    if (!mapTexture.loadFromFile("resources/block.png"))
+    if (!mapTexture.loadFromFile("resources/Game/MudBlock.png"))
     {
         std::cout << "Failed to load sprite";
         return;

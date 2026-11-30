@@ -1,10 +1,12 @@
 #include "camera.hpp"
 #include "renderer.hpp"
 
+// Constructor for Camera
 Camera::Camera() {
 
 }
 
+// Moves camera relative to current position
 void Camera::move(float x, float y) {
     if (!initialised) {
         view = Renderer::get_window().getDefaultView();
@@ -25,6 +27,7 @@ void Camera::move(float x, float y) {
     Renderer::get_window().setView(view);
 }
 
+// Sets camera position
 void Camera::setPosition(sf::Vector2f newPosition) {
     if (!initialised) {
         view = Renderer::get_window().getDefaultView();

@@ -10,8 +10,6 @@ public:
 	void move(float x, float y);
 	void setPosition(sf::Vector2f newPosition);
 
-	
-
 private:
 	sf::View view;
 	bool initialised = false;

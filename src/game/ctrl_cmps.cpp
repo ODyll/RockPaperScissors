@@ -6,7 +6,8 @@
 using gs = GameSystem;
 using param = Parameters;
 
-// Checks keyboard and moves the player.
+// Checks the keyboard then moves the player given input
+// Gets parent in order to move using PhysicsComponent
 void KeyboardMovementComponent::update(const float& dt) {
     sf::Vector2f direction(0.0f, 0.0f);
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
@@ -22,6 +23,6 @@ void KeyboardMovementComponent::update(const float& dt) {
     _parent->get_components<PhysicsComponent>()[0]->move(direction * _speed * dt);
 }
 
-// Initialises the component.
+// Inititalises using a pointer to the parent
 KeyboardMovementComponent::KeyboardMovementComponent(Entity* p)
     : _speed(param::player_speed), Component(p) {}
