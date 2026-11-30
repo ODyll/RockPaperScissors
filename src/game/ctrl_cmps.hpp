@@ -6,9 +6,6 @@ class KeyboardMovementComponent : public Component {
 protected:
 	// Speed we can travel
 	float _speed;
-	// Checks if the move is valid.
-	bool valid_move(const sf::Vector2f&);
-	
 public:
 	// Will check the keyboard and move the component's parent.
 	void update(const float&) override;

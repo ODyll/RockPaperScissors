@@ -11,6 +11,15 @@ void PhysicsComponent::update(const float& dt) {
     move(0.0f, _velocity_y * dt);
 }
 
+// Player jump
+void PhysicsComponent::jump() {
+    static sf::Clock jump_clock;
+    if (_velocity_y == 0.0f && jump_clock.getElapsedTime().asSeconds() > 0.1f) {
+        _velocity_y = -param::player_jump;
+        jump_clock.restart();
+    }
+}
+
 // Initialises the component.
 PhysicsComponent::PhysicsComponent(Entity* p, Map* map)
     : _velocity_y(0.0f), _map(map), Component(p) {}

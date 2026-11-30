@@ -8,8 +8,9 @@ protected:
 	float _velocity_y = 0.0f;
 	Map* _map;
 	bool valid_move(const sf::Vector2f&);
-
 public:
+	// Player jump
+	void jump();
 	// Will check the keyboard and move the component's parent.
 	void update(const float&) override;
 	// Moves the component's parent.

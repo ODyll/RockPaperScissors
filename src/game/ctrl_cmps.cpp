@@ -15,6 +15,9 @@ void KeyboardMovementComponent::update(const float& dt) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
         direction.x += 1.0f;
     }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space)) {
+        _parent->get_components<PhysicsComponent>()[0]->jump();
+    }
 
     _parent->get_components<PhysicsComponent>()[0]->move(direction * _speed * dt);
 }
