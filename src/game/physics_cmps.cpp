@@ -12,12 +12,21 @@ void PhysicsComponent::update(const float& dt) {
 }
 
 // Initialises the component.
-PhysicsComponent::PhysicsComponent(Entity* p)
-    : _velocity_y(0.0f), Component(p) {}
+PhysicsComponent::PhysicsComponent(Entity* p, Map* map)
+    : _velocity_y(0.0f), _map(map), Component(p) {}
 
 // Checks if the proposed move is valid.
 bool PhysicsComponent::valid_move(const sf::Vector2f& pos) {
-    if (pos.y < 0.0f || pos.y > param::game_height) {
+    float radius = _map->cellSize;
+
+    sf::Vector2f centre(pos.x, pos.y);
+
+    if (
+        _map->isSolid({ centre.x - radius, centre.y - radius }) ||
+        _map->isSolid({ centre.x + radius, centre.y - radius }) ||
+        _map->isSolid({ centre.x - radius, centre.y + radius }) ||
+        _map->isSolid({ centre.x + radius, centre.y + radius })
+        ) {
         return false;
     }
     return true;
@@ -28,6 +37,8 @@ void PhysicsComponent::move(const sf::Vector2f& p) {
     auto new_pos = _parent->get_position() + p;
     if (valid_move(new_pos)) {
         _parent->set_position(new_pos);
+    } else {
+        _velocity_y = 0.0f;
     }
 }
 
