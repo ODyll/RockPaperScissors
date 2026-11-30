@@ -12,6 +12,7 @@ using param = Parameters;
 std::shared_ptr<Scene> Scenes::menu;
 std::shared_ptr<Scene> Scenes::play;
 
+// Handles Main Menu Scene Logic
 void MenuScene::update(const float& dt) {
 	Scene::update(dt);
 
@@ -29,6 +30,7 @@ void MenuScene::load() {
 
 void MenuScene::unload() {}
 
+//
 
 void PlayScene::load() {
 
