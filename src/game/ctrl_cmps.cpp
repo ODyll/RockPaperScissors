@@ -26,3 +26,12 @@ void KeyboardMovementComponent::update(const float& dt) {
 // Inititalises using a pointer to the parent
 KeyboardMovementComponent::KeyboardMovementComponent(Entity* p)
     : _speed(param::player_speed), Component(p) {}
+
+
+// Enemy movement logic
+void EnemyMovementComponent::update(const float& dt) {
+
+}
+
+EnemyMovementComponent::EnemyMovementComponent(Entity* p)
+    : _speed(param::enemy_speed), Component(p) {}

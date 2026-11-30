@@ -48,6 +48,9 @@ public:
 
 private:
     std::shared_ptr<sf::Texture> player_texture;
+    std::shared_ptr<sf::Texture> enemy1_texture;
+    std::shared_ptr<sf::Texture> enemy2_texture;
+    std::shared_ptr<sf::Texture> enemy3_texture;
     Map _map;
     Camera _camera;
     unsigned currentCameraCenterPoint = 0;

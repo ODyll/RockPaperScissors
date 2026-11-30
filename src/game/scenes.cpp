@@ -72,13 +72,31 @@ void PlayScene::load() {
 
 	std::shared_ptr<Entity> player = make_entity();
 	player->set_position(sf::Vector2f(9.5 * _map.cellSize, 4.5 * _map.cellSize));
+
+
 	auto s = player->add_component<SpriteComponent>();
 	s->set_texure(player_texture);
 	s->get_sprite().setOrigin(player_texture->getSize().x / 2.f, player_texture->getSize().y / 2.f);
 	s->get_sprite().setScale(param::player_size/player_texture->getSize().x,param::player_size/player_texture->getSize().y);
+
 	player->add_component<KeyboardMovementComponent>();
 	player->add_component<PhysicsComponent>(&_map);
 
+	// Test enemy below
+	enemy1_texture = std::make_shared<sf::Texture>();
+	enemy1_texture->loadFromFile("resources/Game/NotBadRock2.png");
+
+	std::shared_ptr<Entity> enemy = make_entity();
+	enemy->set_position(sf::Vector2f(9.5 * _map.cellSize, 4.5 * _map.cellSize));
+
+	auto eS = enemy->add_component<SpriteComponent>();
+	eS->set_texure(enemy1_texture);
+	eS->get_sprite().setOrigin(enemy1_texture->getSize().x / 2.f, enemy1_texture->getSize().y / 2.f);
+	eS->get_sprite().setScale(param::player_size/enemy1_texture->getSize().x, param::player_size/enemy1_texture->getSize().y);
+
+	enemy->add_component<PhysicsComponent>(&_map);
+
+	// Load map 
 	sf::Image mapImage;
 
 	// Change map here
