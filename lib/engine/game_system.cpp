@@ -6,6 +6,9 @@
 std::shared_ptr<Scene> GameSystem::_active_scene;
 bool GameSystem::_physics_enabled;
 
+// Entry point into game
+// Takes resolution, name, time_step and whether physics is enabled
+// It then sets a window and passes it to Renderer
 void GameSystem::start(unsigned int width, unsigned int height, 
                       const std::string& name, const float &time_step, 
                       bool physics_enabled){
@@ -40,11 +43,12 @@ void GameSystem::start(unsigned int width, unsigned int height,
           // set the new size
           window.setSize(size);
       }
-
     }
+
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape)) {
       window.close();
     }
+
     window.clear();
     _update(dt);
     _render();
@@ -56,18 +60,22 @@ void GameSystem::start(unsigned int width, unsigned int height,
   clean();
 }
 
+// Stores the pointer to active scene
 void GameSystem::set_active_scene(const std::shared_ptr<Scene> &act_sc){
   _active_scene = act_sc;
 }
 
+// Currently empty, can be implemented later
 void GameSystem::_init() {
   
 }
 
+// Unloads the active scene, clears entities
 void GameSystem::clean(){
   _active_scene->unload();
 }
 
+// Updates the active scene, steps through physics and then calls renderer::update
 void GameSystem::_update(const float &dt){
   _active_scene->update(dt);
   if(_physics_enabled)
@@ -75,27 +83,32 @@ void GameSystem::_update(const float &dt){
   Renderer::update(dt);
 }
 
+// Calls the active scene render() 
 void GameSystem::_render(){
   _active_scene->render();
   Renderer::render();
 }
 
+// Loops through entities list and updates each
 void Scene::update(const float &dt){
   for(std::shared_ptr<Entity> &ent: _entities.list){
     ent->update(dt);
   }
 }
 
+// Loops though entities and calls render.
 void Scene::render(){
     for(std::shared_ptr<Entity> &ent: _entities.list){
       ent->render();
     }
 }
 
+// Unloads a scene - clearing all entities
 void Scene::unload(){
   _entities.list.clear();
 }
 
+// Creates an entity and pushes to back of entities list.
 const std::shared_ptr<Entity> &Scene::make_entity(){
   std::shared_ptr<Entity> entity = std::make_shared<Entity>();
   _entities.list.push_back(entity);
