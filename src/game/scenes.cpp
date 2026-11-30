@@ -27,23 +27,36 @@ void MenuScene::render() {
 
 void MenuScene::load() {
 	font = std::make_shared<sf::Font>();
-	if (!font->loadFromFile("resources/arial.ttf")) {
+	if (!font->loadFromFile("resources/PolandCannedIntoKaito.ttf")) {
 		std::cerr << "Cannot find font file\n";
 		return;
 	}
 
 	auto title_ent = make_entity();
-
 	auto title_comp = title_ent->add_component<TextComponent>(
 		*font,
 		"RockPaperScissors",
-		48,
-		sf::Color::White
+		50,
+		sf::Color::White,
+		param::game_width / 2.f,
+		45,
+		true
 	);
 
-	if (title_comp->text) {
-		title_comp->text->setPosition(50.f, 50.f);
-	}
+	auto prompt_ent = make_entity();
+	auto prompt_comp = prompt_ent->add_component<TextComponent>(
+		*font,
+		"Press enter to start...",
+		35,
+		sf::Color::White,
+		param::game_width / 2.f,
+		param::game_height - 45,
+		true
+	);
+
+	// if (title_comp->text) {
+	// 	title_comp->text->setPosition(50.f, 50.f);
+	// }
 }
 
 void MenuScene::unload() {}

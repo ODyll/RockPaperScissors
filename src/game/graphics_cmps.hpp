@@ -77,10 +77,14 @@ public:
 	void render() override;
 
 private:
+	// Could make this public if we need to change the text on the fly.
 	void setPos(float x, float y, bool isCentered) {
 		if (isCentered) {
 			sf::FloatRect bounds = text->getLocalBounds();
 			text->setOrigin(bounds.left + bounds.width / 2.f, bounds.top + bounds.height / 2.f);
+		} else {
+			// Reset origin
+			text->setOrigin(0.f, 0.f);
 		}
 
 		text->setPosition(sf::Vector2f(x, y));
