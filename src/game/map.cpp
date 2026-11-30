@@ -78,5 +78,5 @@ bool Map::isSolid(sf::Vector2f pixelPosition) const {
     int x = pixelPosition.x / cellSize;
     int y = pixelPosition.y / cellSize;
 
-    return grid[x][y] == 1;
+    return grid[x][y];
 }
