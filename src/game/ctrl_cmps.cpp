@@ -28,7 +28,7 @@ KeyboardMovementComponent::KeyboardMovementComponent(Entity* p)
     : _speed(param::player_speed), Component(p) {}
 
 
-// Enemy movement logic
+// Enemy movement logic -> Simple following logic using the x axis to gauge distance
 void EnemyMovementComponent::update(const float& dt) {
     sf::Vector2f dir(0.0f, 0.0f);
 
@@ -36,8 +36,10 @@ void EnemyMovementComponent::update(const float& dt) {
 
     if (e_p_distance > 10.0f) {
         dir.x = 1.0f;
-    } else if (e_p_distance < 10.0f) {
+    } else if (e_p_distance < -10.0f) {
         dir.x = -1.0f;
+    } else {
+        dir.x = 0.f;
     }
 
     _parent->get_components<PhysicsComponent>()[0]->move(dir * _speed * dt);
