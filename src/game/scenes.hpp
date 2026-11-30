@@ -3,6 +3,9 @@
 #include "map.hpp"
 #include "camera.hpp"
 #include "graphics_cmps.hpp"
+#include "game_parameters.hpp"
+
+using param = Parameters;
 
 class MenuScene : public Scene {
 public:
@@ -22,7 +25,7 @@ private:
 
 class PlayScene : public Scene {
 public:
-    PlayScene() : _map(37.8947368421) {}
+    PlayScene() : _map(param::cell_size) {}
 
     void update(const float& dt) override;
     void render() override;

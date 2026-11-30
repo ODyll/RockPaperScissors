@@ -75,8 +75,7 @@ void PlayScene::load() {
 	auto s = player->add_component<SpriteComponent>();
 	s->set_texure(player_texture);
 	s->get_sprite().setOrigin(player_texture->getSize().x / 2.f, player_texture->getSize().y / 2.f);
-	s->get_sprite().setScale((_map.cellSize * 2.f) / player_texture->getSize().x, (_map.cellSize * 2.f) / player_texture->getSize().y);
-
+	s->get_sprite().setScale(param::player_size/player_texture->getSize().x,param::player_size/player_texture->getSize().y);
 	player->add_component<KeyboardMovementComponent>();
 	player->add_component<PhysicsComponent>(&_map);
 
