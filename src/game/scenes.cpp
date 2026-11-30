@@ -3,6 +3,7 @@
 #include "renderer.hpp"
 #include "graphics_cmps.hpp"
 #include "ctrl_cmps.hpp"
+#include "physics_cmps.hpp"
 #include <iostream>
 #include "camera.hpp"
 
@@ -76,6 +77,7 @@ void PlayScene::load() {
 	s->set_texure(player_texture);
 
 	player->add_component<KeyboardMovementComponent>();
+	player->add_component<PhysicsComponent>();
 
 	sf::Image mapImage;
 

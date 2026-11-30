@@ -62,6 +62,7 @@ add_executable(RockPaperScissors
     src/game/scenes.cpp
     src/game/graphics_cmps.cpp
     src/game/ctrl_cmps.cpp
+    src/game/physics_cmps.cpp
 )
 
 target_include_directories(RockPaperScissors

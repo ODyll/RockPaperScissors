@@ -1,6 +1,5 @@
 #include "graphics_cmps.hpp"
 #include "renderer.hpp"
-#include <X11/X.h>
 #include <cmath>
 
 void ShapeComponent::update(const float& dt) {

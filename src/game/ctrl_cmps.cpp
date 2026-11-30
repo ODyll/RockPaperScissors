@@ -15,7 +15,7 @@ void KeyboardMovementComponent::update(const float& dt) {
         direction.x += 1.0f;
     }
 
-    move(direction * _speed * dt);
+    move(direction.x * _speed * dt, 0.0f);
 }
 
 // Initialises the component.
