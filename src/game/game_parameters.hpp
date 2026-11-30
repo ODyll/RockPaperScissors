@@ -7,7 +7,7 @@ struct Parameters{
     static constexpr float tile_size = 40.0f;
     static constexpr char const* level_1 = "resources/levels/level_1.txt";
     static constexpr char const* level_2 = "resources/levels/level_2.txt";
-    static constexpr float player_jump = 450;
+    static constexpr float player_jump = 550;
     static constexpr float time_step = 0.017f;
     static constexpr float gravity = 1200.f;
     static constexpr float player_speed = 500.f;
