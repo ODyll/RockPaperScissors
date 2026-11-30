@@ -1,5 +1,6 @@
 #include "graphics_cmps.hpp"
 #include "renderer.hpp"
+#include <X11/X.h>
 #include <cmath>
 
 void ShapeComponent::update(const float& dt) {
@@ -31,3 +32,11 @@ void SpriteComponent::update(const float& dt) {
 }
 
 void SpriteComponent::render() { Renderer::queue(_sprite.get()); }
+
+void TextComponent::render() {
+	if (text) {
+		Renderer::queue(text.get());
+	}
+}
+
+

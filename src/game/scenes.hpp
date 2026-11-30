@@ -2,6 +2,7 @@
 #include "game_system.hpp"
 #include "map.hpp"
 #include "camera.hpp"
+#include "graphics_cmps.hpp"
 
 class MenuScene : public Scene {
 public:
@@ -12,8 +13,10 @@ public:
     void unload() override;
 
 private:
-    sf::Text _text;
-    sf::Font _font;
+    std::shared_ptr<sf::Font> font;
+    // std::shared_ptr<sf::Font> subFont;
+    std::shared_ptr<TextComponent> title;
+    // std::shared_ptr<TextComponent> options;
 };
 
 

@@ -22,10 +22,27 @@ void MenuScene::update(const float& dt) {
 }
 
 void MenuScene::render() {
+	Scene::render();
 }
 
 void MenuScene::load() {
+	font = std::make_shared<sf::Font>();
+	if (!font->loadFromFile("resources/arial.ttf")) {
+		std::cerr << "Cannot find font file\n";
+		return;
+	}
 
+	auto title_ent = make_entity();
+	auto title_comp = title_ent->add_component<TextComponent>(
+		*font,
+		"RockPaperScissors",
+		48,
+		sf::Color::White
+	);
+
+	if (title_comp->text) {
+		title_comp->text->setPosition(50.f, 50.f);
+	}
 }
 
 void MenuScene::unload() {}

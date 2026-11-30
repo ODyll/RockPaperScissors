@@ -14,9 +14,9 @@ public:
   virtual void render();
   
   template <typename T, typename... Targs>
-  std::shared_ptr<T> add_component(Targs... params) {
+  std::shared_ptr<T> add_component(Targs&&... params) {
     static_assert(std::is_base_of<Component, T>::value, "T != component");
-    std::shared_ptr<T> sp(std::make_shared<T>(this, params...));
+    std::shared_ptr<T> sp(std::make_shared<T>(this, std::forward<Targs>(params)...));
     _components.push_back(sp);
     return sp;
   }

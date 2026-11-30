@@ -2,6 +2,18 @@
 #include "ecm.hpp"
 #include <SFML/Graphics.hpp>
 
+// class Component { 
+// public:
+//    Component() = delete;
+//    bool is_for_deletion() const;
+//    virtual void update(const float &dt) = 0;
+//    virtual void render() = 0;
+//    virtual ~Component();
+// protected:
+//    Entity *const _parent;
+//    bool _for_deletion; // should be removed
+//    explicit Component(Entity *const p);
+// };
 
 class ShapeComponent : public Component {
 public:
@@ -40,10 +52,22 @@ public:
 };
 
 class TextComponent : public Component {
-protected:
-	std::shared_ptr<sf::Font> fontFamily;
-	sf::Text textContent;
-
 public:
+	std::shared_ptr<sf::Text> text;
 
+	TextComponent(Entity* parent,
+							 const sf::Font& font,
+							 const std::string& content = "Placeholder",
+							 int fontSize = 32,
+							 sf::Color color = sf::Color::White)
+		: Component(parent), text(std::make_shared<sf::Text>()){
+		text->setFont(font);
+		text->setString(content);
+		text->setCharacterSize(fontSize);
+		text->setFillColor(color);
+	}
+
+	void update(const float& dt) override {};
+
+	void render() override;
 };
