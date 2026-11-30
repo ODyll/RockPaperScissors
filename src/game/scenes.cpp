@@ -68,7 +68,7 @@ void PlayScene::load() {
 
 	// Create player
 	player_texture = std::make_shared<sf::Texture>();
-	player_texture->loadFromFile("resources/monke.jpg");
+	player_texture->loadFromFile("resources/Game/PrettyBadCharacter-cape.png");
 
 	std::shared_ptr<Entity> player = make_entity();
 	player->set_position(sf::Vector2f(9.5 * _map.cellSize, 4.5 * _map.cellSize));
