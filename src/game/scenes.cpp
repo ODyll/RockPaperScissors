@@ -13,12 +13,18 @@ std::shared_ptr<Scene> Scenes::menu;
 std::shared_ptr<Scene> Scenes::play;
 
 void MenuScene::update(const float& dt) {
+	Scene::update(dt);
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Enter)) {
+		gs::set_active_scene(Scenes::play);
+	}
 }
 
 void MenuScene::render() {
 }
 
 void MenuScene::load() {
+
 }
 
 void MenuScene::unload() {}
@@ -26,66 +32,66 @@ void MenuScene::unload() {}
 
 void PlayScene::load() {
 
-    // Create player
-    player_texture = std::make_shared<sf::Texture>();
-    player_texture->loadFromFile("resources/monke.jpg");
+	// Create player
+	player_texture = std::make_shared<sf::Texture>();
+	player_texture->loadFromFile("resources/monke.jpg");
 
-    std::shared_ptr<Entity> player = make_entity();
-    player->set_position(sf::Vector2f(param::game_width / 2.f, param::game_height / 2.f));
+	std::shared_ptr<Entity> player = make_entity();
+	player->set_position(sf::Vector2f(param::game_width / 2.f, param::game_height / 2.f));
 
-    auto s = player->add_component<SpriteComponent>();
-    s->set_texure(player_texture);
+	auto s = player->add_component<SpriteComponent>();
+	s->set_texure(player_texture);
 
-    player->add_component<KeyboardMovementComponent>();
+	player->add_component<KeyboardMovementComponent>();
 
-    sf::Image mapImage;
+	sf::Image mapImage;
 
-    if (!mapImage.loadFromFile("resources/map test.png"))
-    {
-        std::cout << "Failed to load map sprite";
-        return;
-    }
+	if (!mapImage.loadFromFile("resources/map test.png"))
+	{
+		std::cout << "Failed to load map sprite";
+		return;
+	}
 
-    _map.CreateFromImage(mapImage);
+	_map.CreateFromImage(mapImage);
 }
 
 void PlayScene::unload() {
 }
 
 void PlayScene::update(const float& dt) {
-    Scene::update(dt);
+	Scene::update(dt);
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::R))
-    {
-        if (!_map.cameraPoints.empty())
-        {
-            _camera.setPosition(_map.cameraPoints[currentCameraCenterPoint]);
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::R))
+	{
+		if (!_map.cameraPoints.empty())
+		{
+			_camera.setPosition(_map.cameraPoints[currentCameraCenterPoint]);
 
-            currentCameraCenterPoint++;
+			currentCameraCenterPoint++;
 
-            if (currentCameraCenterPoint >= _map.cameraPoints.size())
-            {
-                currentCameraCenterPoint = 0;
-            }
-        }
-    }
+			if (currentCameraCenterPoint >= _map.cameraPoints.size())
+			{
+				currentCameraCenterPoint = 0;
+			}
+		}
+	}
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::W) && _camera.position.y > 0.f)
-        _camera.move(0.f, -720.f + _map.cellSize);
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::W) && _camera.position.y > 0.f)
+		_camera.move(0.f, -720.f + _map.cellSize);
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::S) && _camera.position.y < 720.f)
-        _camera.move(0.f, 720.f - _map.cellSize);
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::S) && _camera.position.y < 720.f)
+		_camera.move(0.f, 720.f - _map.cellSize);
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::A) && _camera.position.x > 0.f)
-        _camera.move(-720.f + _map.cellSize, 0.f);
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::A) && _camera.position.x > 0.f)
+		_camera.move(-720.f + _map.cellSize, 0.f);
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::D) && _camera.position.x < 720.f)
-        _camera.move(720.f - _map.cellSize, 0.f);
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::D) && _camera.position.x < 720.f)
+		_camera.move(720.f - _map.cellSize, 0.f);
 }
 
 void PlayScene::render() {
 
-    _map.Draw();
+	_map.Draw();
 
-    Scene::render();
+	Scene::render();
 }
