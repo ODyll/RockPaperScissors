@@ -30,8 +30,18 @@ KeyboardMovementComponent::KeyboardMovementComponent(Entity* p)
 
 // Enemy movement logic
 void EnemyMovementComponent::update(const float& dt) {
+    sf::Vector2f dir(0.0f, 0.0f);
 
+    float e_p_distance = pEnemyTarget->get_position().x - _parent->get_position().x;
+
+    if (e_p_distance > 10.0f) {
+        dir.x = 1.0f;
+    } else if (e_p_distance < 10.0f) {
+        dir.x = -1.0f;
+    }
+
+    _parent->get_components<PhysicsComponent>()[0]->move(dir * _speed * dt);
 }
 
-EnemyMovementComponent::EnemyMovementComponent(Entity* p)
-    : _speed(param::enemy_speed), Component(p) {}
+EnemyMovementComponent::EnemyMovementComponent(Entity* p, std::shared_ptr<Entity> target)
+    : _speed(param::enemy_speed), pEnemyTarget(target), Component(p) {}

@@ -36,7 +36,10 @@ public:
 	// Component does not need rendered.
 	void render() override {}
 	// Used to create the component for an entity
-	explicit EnemyMovementComponent(Entity* p);
+	explicit EnemyMovementComponent(Entity* p, std::shared_ptr<Entity> player);
 
 	EnemyMovementComponent() = delete;
+
+private:
+	std::shared_ptr<Entity> pEnemyTarget;
 };

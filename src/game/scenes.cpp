@@ -88,6 +88,7 @@ void PlayScene::load() {
 
 	std::shared_ptr<Entity> enemy = make_entity();
 	enemy->set_position(sf::Vector2f(9.5 * _map.cellSize, 4.5 * _map.cellSize));
+	enemy->add_component<EnemyMovementComponent>(player);
 
 	auto eS = enemy->add_component<SpriteComponent>();
 	eS->set_texure(enemy1_texture);
