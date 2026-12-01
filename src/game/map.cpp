@@ -74,7 +74,9 @@ void Map::Draw()
 }
 
 bool Map::isSolid(sf::Vector2f pixelPosition) const {
-
+    if (pixelPosition.x < 0.f || pixelPosition.y < 0.f) {
+        return true;
+    }
     int x = pixelPosition.x / cellSize;
     int y = pixelPosition.y / cellSize;
 
