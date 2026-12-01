@@ -6,12 +6,30 @@
 #include "physics_cmps.hpp"
 #include <iostream>
 #include "camera.hpp"
+#include "helper.hpp"
 
 using gs = GameSystem;
 using param = Parameters;
 
 std::shared_ptr<Scene> Scenes::menu;
 std::shared_ptr<Scene> Scenes::play;
+
+// Enum to hold enemy types
+enum enemyType { Rock, Paper, Scissors };
+
+// Struct to hold enemy details like the room they are part of and the type.
+struct enemyDetails {
+	sf::Vector2f pos;
+	enemyType type;
+	int room;
+};
+
+// Vector of enemy locations
+const std::vector<enemyDetails> enemies = {
+	// Room 1
+	{{532.991f, 648.93f}, Rock, 1},
+	{{178.137f, 648.93f}, Paper, 1},
+};
 
 // Handles Main Menu Scene Logic
 void MenuScene::update(const float& dt) {
@@ -87,6 +105,13 @@ void PlayScene::load() {
 	enemy1_texture = std::make_shared<sf::Texture>();
 	enemy1_texture->loadFromFile("resources/Game/NotBadRock2.png");
 
+	enemy2_texture = std::make_shared<sf::Texture>();
+	enemy2_texture->loadFromFile("resources/Game/Paper.png");
+
+	enemy3_texture = std::make_shared<sf::Texture>();
+	enemy3_texture->loadFromFile("resources/Game/NotSoBadScissors.png");
+
+
 	
 	// Load map 
 	sf::Image mapImage;
@@ -100,22 +125,31 @@ void PlayScene::load() {
 
 	_map.CreateFromImage(mapImage);
 
-	// Vector of enemy locations
-	const std::vector<sf::Vector2f> enemy_locations = {
-		{532.991f, 648.93f},
-		{178.137f, 648.93f}
-	};
-
 	// Load enemies -> Can improve this, as all enemies are the same currently
-	for (auto location: enemy_locations) {
+	for (auto& info: enemies) {
 		std::shared_ptr<Entity> enemy = make_entity();
-		enemy->set_position(location);
+
+		enemy->set_position(info.pos);
 		enemy->add_component<EnemyMovementComponent>(player);
 
 		auto eS = enemy->add_component<SpriteComponent>();
-		eS->set_texure(enemy1_texture);
-		eS->get_sprite().setOrigin(enemy1_texture->getSize().x / 2.f, enemy1_texture->getSize().y / 2.f);
-		eS->get_sprite().setScale(param::player_size/enemy1_texture->getSize().x, param::player_size/enemy1_texture->getSize().y);
+
+		// Sets texture based on type
+		if (info.type == Rock) {
+			eS->set_texure(enemy1_texture);
+			eS->get_sprite().setOrigin(enemy1_texture->getSize().x / 2.f, enemy1_texture->getSize().y / 2.f);
+			eS->get_sprite().setScale(param::player_size/enemy1_texture->getSize().x, param::player_size/enemy1_texture->getSize().y);
+
+		} else if (info.type == Paper) {
+			eS->set_texure(enemy2_texture);
+			eS->get_sprite().setOrigin(enemy2_texture->getSize().x / 2.f, enemy2_texture->getSize().y / 2.f);
+			eS->get_sprite().setScale(param::player_size/enemy2_texture->getSize().x, param::player_size/enemy2_texture->getSize().y);
+
+		} else if (info.type == Scissors){
+			eS->set_texure(enemy3_texture);
+			eS->get_sprite().setOrigin(enemy3_texture->getSize().x / 2.f, enemy3_texture->getSize().y / 2.f);
+			eS->get_sprite().setScale(param::player_size/enemy3_texture->getSize().x, param::player_size/enemy3_texture->getSize().y);
+		}
 
 		enemy->add_component<PhysicsComponent>(&_map);
 	}
