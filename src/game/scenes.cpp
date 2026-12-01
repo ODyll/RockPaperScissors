@@ -87,17 +87,7 @@ void PlayScene::load() {
 	enemy1_texture = std::make_shared<sf::Texture>();
 	enemy1_texture->loadFromFile("resources/Game/NotBadRock2.png");
 
-	std::shared_ptr<Entity> enemy = make_entity();
-	enemy->set_position(sf::Vector2f(9.5 * _map.cellSize, 4.5 * _map.cellSize));
-	enemy->add_component<EnemyMovementComponent>(player);
-
-	auto eS = enemy->add_component<SpriteComponent>();
-	eS->set_texure(enemy1_texture);
-	eS->get_sprite().setOrigin(enemy1_texture->getSize().x / 2.f, enemy1_texture->getSize().y / 2.f);
-	eS->get_sprite().setScale(param::player_size/enemy1_texture->getSize().x, param::player_size/enemy1_texture->getSize().y);
-
-	enemy->add_component<PhysicsComponent>(&_map);
-
+	
 	// Load map 
 	sf::Image mapImage;
 
@@ -109,6 +99,26 @@ void PlayScene::load() {
 	}
 
 	_map.CreateFromImage(mapImage);
+
+	// Vector of enemy locations
+	const std::vector<sf::Vector2f> enemy_locations = {
+		{532.991f, 648.93f},
+		{178.137f, 648.93f}
+	};
+
+	// Load enemies -> Can improve this, as all enemies are the same currently
+	for (auto location: enemy_locations) {
+		std::shared_ptr<Entity> enemy = make_entity();
+		enemy->set_position(location);
+		enemy->add_component<EnemyMovementComponent>(player);
+
+		auto eS = enemy->add_component<SpriteComponent>();
+		eS->set_texure(enemy1_texture);
+		eS->get_sprite().setOrigin(enemy1_texture->getSize().x / 2.f, enemy1_texture->getSize().y / 2.f);
+		eS->get_sprite().setScale(param::player_size/enemy1_texture->getSize().x, param::player_size/enemy1_texture->getSize().y);
+
+		enemy->add_component<PhysicsComponent>(&_map);
+	}
 }
 
 void PlayScene::unload() {
@@ -148,7 +158,7 @@ void PlayScene::update(const float& dt) {
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Tilde)) {
 		sf::Vector2f position  = player->get_position();
 
-		std::cout << '\n' << "x: " << position.x << " y: " << position.y << '\n';
+		std::cout << '\n' << "{" << position.x << "f, " << position.y << "f},\n";
 	}
 }
 
