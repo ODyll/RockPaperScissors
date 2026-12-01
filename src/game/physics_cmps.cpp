@@ -26,7 +26,7 @@ PhysicsComponent::PhysicsComponent(Entity* p, Map* map)
 
 // Checks if the proposed move is valid.
 bool PhysicsComponent::valid_move(const sf::Vector2f& pos) {
-    float radius = param::player_size/2;
+    float radius = param::player_size / 2;
 
     sf::Vector2f centre(pos.x, pos.y);
 

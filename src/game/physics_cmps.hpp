@@ -10,6 +10,7 @@ protected:
 	Map* _map;
 	bool valid_move(const sf::Vector2f&);
 
+	bool onGround = true;
 	int maxJumps = Parameters::maxJumps;
 	int remainingJumps = maxJumps;
 
