@@ -1,2 +1,0 @@
-/usr/bin/ar qc libengine.a CMakeFiles/engine.dir/lib/engine/game_system.cpp.o CMakeFiles/engine.dir/lib/engine/renderer.cpp.o CMakeFiles/engine.dir/lib/engine/ecm.cpp.o CMakeFiles/engine.dir/lib/engine/physics.cpp.o CMakeFiles/engine.dir/src/game/camera.cpp.o CMakeFiles/engine.dir/src/game/map.cpp.o
-/usr/bin/ranlib libengine.a
