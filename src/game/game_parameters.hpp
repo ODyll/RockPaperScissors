@@ -2,7 +2,7 @@
 #define M_PI 3.14159265358979323846
 
 struct Parameters{
-    static constexpr float cell_size = 37.8947368421;
+    static constexpr float cell_size = 40.f;
     static constexpr float player_jump = 550;
     static constexpr float time_step = 0.017f;
     static constexpr float gravity = 1200.f;
