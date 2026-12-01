@@ -78,6 +78,11 @@ public:
 
 	void render() override;
 
+
+	void updateText(const std::string& textContent) {
+		text->setString(textContent);
+	}
+
 private:
 	// Could make this public if we need to change the text on the fly.
 	void setPos(float x, float y, bool isCentered) {
@@ -91,4 +96,5 @@ private:
 
 		text->setPosition(sf::Vector2f(x, y));
 	}
+
 };

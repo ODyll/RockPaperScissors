@@ -6,6 +6,9 @@
 class Component; //forward declare
 
 class Entity {
+private:
+  // Entity Health, default is 100, could be changed.
+  int pHealth = 100;
 public:
   Entity(){}
   virtual ~Entity();
@@ -45,6 +48,11 @@ public:
       }
       return ret;
   }
+
+  // Used for player/enemies
+  void setHealth(int health);
+  void takeDamage(int damage);
+  int checkHealth();
 
   const sf::Vector2f &get_position() const;
   void set_position(const sf::Vector2f &position);

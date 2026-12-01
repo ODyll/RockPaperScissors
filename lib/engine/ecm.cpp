@@ -81,6 +81,26 @@ void Entity::set_visible(bool visible){
   _visible = visible;
 }
 
+void Entity::setHealth(int health) {
+  if (pHealth < 0) {
+    pHealth = 0;
+  } else {
+    pHealth = health;
+  }
+}
+
+void Entity::takeDamage(int damage) {
+  if (pHealth < 0) {
+    pHealth = 0;
+  }
+
+  pHealth -= damage;
+}
+
+int Entity::checkHealth() {
+  return pHealth;
+}
+
 // Destructor: Ran when shared_ptr references run out, will ensure components are fully destroyed.
 Entity::~Entity() {
   int deli = 0;

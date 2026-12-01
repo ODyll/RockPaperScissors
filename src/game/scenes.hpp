@@ -52,6 +52,10 @@ private:
     std::shared_ptr<sf::Texture> enemy1_texture;
     std::shared_ptr<sf::Texture> enemy2_texture;
     std::shared_ptr<sf::Texture> enemy3_texture;
+
+    std::shared_ptr<sf::Font> hudFont;
+    std::shared_ptr<TextComponent> hud;
+    
     Map _map;
     Camera _camera;
     unsigned currentCameraCenterPoint = 0;

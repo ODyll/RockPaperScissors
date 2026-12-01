@@ -5,6 +5,7 @@
 #include "ctrl_cmps.hpp"
 #include "physics_cmps.hpp"
 #include <iostream>
+#include <string>
 #include "camera.hpp"
 #include "helper.hpp"
 
@@ -91,6 +92,7 @@ void PlayScene::load() {
 	// std::shared_ptr<Entity> player = make_entity();
 	player = make_entity();
 	player->set_position(sf::Vector2f(9.5 * _map.cellSize, 4.5 * _map.cellSize));
+	player->setHealth(100); // Sets player health to 100.
 
 
 	auto s = player->add_component<SpriteComponent>();
@@ -100,6 +102,25 @@ void PlayScene::load() {
 
 	player->add_component<KeyboardMovementComponent>();
 	player->add_component<PhysicsComponent>(&_map);
+
+	hudFont = std::make_shared<sf::Font>();
+	if (!hudFont->loadFromFile("resources/PolandCannedIntoKaito.ttf")) {
+		std::cerr << "Cannot find font file\n";
+		return;
+	}
+
+	auto hud_ent = make_entity();
+
+	// Save the text component into hud for now, can expand later
+	hud = hud_ent->add_component<TextComponent>(
+		*hudFont,
+		"HP: " + std::to_string(player->checkHealth()),
+		30,
+		sf::Color::White,
+		30,
+		30,
+		false
+	);
 
 	// Test enemy below
 	enemy1_texture = std::make_shared<sf::Texture>();
@@ -131,6 +152,7 @@ void PlayScene::load() {
 
 		enemy->set_position(info.pos);
 		enemy->add_component<EnemyMovementComponent>(player);
+		enemy->setHealth(50); // Sets enemy health to 50, could be moved into struct at TOF.
 
 		auto eS = enemy->add_component<SpriteComponent>();
 
@@ -193,6 +215,15 @@ void PlayScene::update(const float& dt) {
 		sf::Vector2f position  = player->get_position();
 
 		std::cout << '\n' << "{" << position.x << "f, " << position.y << "f},\n";
+
+		player->setHealth(player->checkHealth() - 1);
+	}
+
+	// Check player health and update hud.
+	if (player && hud) {
+		int currHealth = player->checkHealth();
+
+		hud->updateText("HP: " + std::to_string(currHealth));
 	}
 }
 
