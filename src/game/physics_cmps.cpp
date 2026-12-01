@@ -28,8 +28,8 @@ PhysicsComponent::PhysicsComponent(Entity* p, Map* map)
 bool PhysicsComponent::valid_move(const sf::Vector2f& pos) {
     float rDown = param::player_size / 2;
     float rUp = param::player_size / 2 * 0.6;
-    float rLeft = param::player_size / 2 * 0.6;
-    float rRight = param::player_size / 2 * 0.6;
+    float rLeft = param::player_size / 2 * 0.7;
+    float rRight = param::player_size / 2 * 0.7;
 
 
     sf::Vector2f centre(pos.x, pos.y);
