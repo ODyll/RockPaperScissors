@@ -48,8 +48,9 @@ public:
 
 	sf::Sprite& get_sprite() const;
 
-
 	void set_texure(std::shared_ptr<sf::Texture> tex);
+
+	void flipSprite(int dir);
 };
 
 // Component used to create text on the screen

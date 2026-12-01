@@ -29,8 +29,8 @@ struct enemyDetails {
 // Vector of enemy locations
 const std::vector<enemyDetails> enemies = {
     // Room 1
-    {{532.991f, 648.93f}, Rock, 1},
-    {{178.137f, 648.93f}, Paper, 1},
+    {{192.422f, 644.992f}, Rock, 1},
+    {{550.505f, 644.992f}, Paper, 1},
 };
 
 // Handles Main Menu Scene Logic

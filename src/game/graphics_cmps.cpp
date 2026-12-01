@@ -32,6 +32,16 @@ void SpriteComponent::update(const float& dt) {
 
 void SpriteComponent::render() { Renderer::queue(_sprite.get()); }
 
+void SpriteComponent::flipSprite(int dir) {
+	sf::Vector2f scale = _sprite->getScale();
+
+	if (dir > 0) {
+		_sprite->setScale(std::abs(scale.x), scale.y);
+	} else if (dir < 0) {
+		_sprite->setScale(-std::abs(scale.x), scale.y);
+	}
+}
+
 void TextComponent::render() {
 	if (text) {
 		if (UI) {

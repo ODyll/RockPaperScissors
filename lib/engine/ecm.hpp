@@ -9,6 +9,7 @@ class Entity {
 private:
   // Entity Health, default is 100, could be changed.
   int pHealth = 100;
+
 public:
   Entity(){}
   virtual ~Entity();
@@ -90,5 +91,4 @@ protected:
    Entity *const _parent;
    bool _for_deletion; // should be removed
    explicit Component(Entity *const p);
- 
 };
