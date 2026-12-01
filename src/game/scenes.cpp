@@ -129,7 +129,7 @@ void PlayScene::load() {
   sf::Image mapImage;
 
   // Change map here
-  if (!mapImage.loadFromFile("resources/FinalMap.png")) {
+  if (!mapImage.loadFromFile("resources/Maps/CoolioMap.png")) {
     std::cout << "Failed to load map sprite";
     return;
   }

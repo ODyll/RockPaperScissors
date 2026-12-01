@@ -9,7 +9,9 @@ public:
 	Map(float cellSize);
 	void Draw();
 	void CreateFromImage(const sf::Image& image);
-	sf::Texture mapTexture;
+
+	sf::Texture mudTexture;
+	sf::Texture stoneTexture;
 
 	std::vector<std::vector<int>> grid;
 	std::vector<sf::Sprite> tiles;
