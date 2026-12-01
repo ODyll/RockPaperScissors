@@ -8,6 +8,7 @@
 #include <string>
 #include "camera.hpp"
 #include "helper.hpp"
+#include <cmath>
 
 using gs = GameSystem;
 using param = Parameters;
@@ -91,7 +92,7 @@ void PlayScene::load() {
 
 	// std::shared_ptr<Entity> player = make_entity();
 	player = make_entity();
-	player->set_position(sf::Vector2f(9.5 * _map.cellSize, 4.5 * _map.cellSize));
+	player->set_position(sf::Vector2f(9.5 * _map.cellSize, 7.5 * _map.cellSize));
 	player->setHealth(100); // Sets player health to 100.
 
 
@@ -155,7 +156,7 @@ void PlayScene::load() {
 	sf::Image mapImage;
 
 	// Change map here
-	if (!mapImage.loadFromFile("resources/map test.png"))
+	if (!mapImage.loadFromFile("resources/FinalMap.png"))
 	{
 		std::cout << "Failed to load map sprite";
 		return;
@@ -163,34 +164,36 @@ void PlayScene::load() {
 
 	_map.CreateFromImage(mapImage);
 
-	// Load enemies -> Can improve this, as all enemies are the same currently
-	for (auto& info: enemies) {
-		std::shared_ptr<Entity> enemy = make_entity();
+	if (param::enabledEnemies) {
+		// Load enemies -> Can improve this, as all enemies are the same currently
+		for (auto& info: enemies) {
+			std::shared_ptr<Entity> enemy = make_entity();
 
-		enemy->set_position(info.pos);
-		enemy->add_component<EnemyMovementComponent>(player);
-		enemy->setHealth(50); // Sets enemy health to 50, could be moved into struct at TOF.
+			enemy->set_position(info.pos);
+			enemy->add_component<EnemyMovementComponent>(player);
+			enemy->setHealth(50); // Sets enemy health to 50, could be moved into struct at TOF.
 
-		auto eS = enemy->add_component<SpriteComponent>();
+			auto eS = enemy->add_component<SpriteComponent>();
 
-		// Sets texture based on type
-		if (info.type == Rock) {
-			eS->set_texure(enemy1_texture);
-			eS->get_sprite().setOrigin(enemy1_texture->getSize().x / 2.f, enemy1_texture->getSize().y / 2.f);
-			eS->get_sprite().setScale(param::player_size/enemy1_texture->getSize().x, param::player_size/enemy1_texture->getSize().y);
+			// Sets texture based on type
+			if (info.type == Rock) {
+				eS->set_texure(enemy1_texture);
+				eS->get_sprite().setOrigin(enemy1_texture->getSize().x / 2.f, enemy1_texture->getSize().y / 2.f);
+				eS->get_sprite().setScale(param::player_size/enemy1_texture->getSize().x, param::player_size/enemy1_texture->getSize().y);
 
-		} else if (info.type == Paper) {
-			eS->set_texure(enemy2_texture);
-			eS->get_sprite().setOrigin(enemy2_texture->getSize().x / 2.f, enemy2_texture->getSize().y / 2.f);
-			eS->get_sprite().setScale(param::player_size/enemy2_texture->getSize().x, param::player_size/enemy2_texture->getSize().y);
+			} else if (info.type == Paper) {
+				eS->set_texure(enemy2_texture);
+				eS->get_sprite().setOrigin(enemy2_texture->getSize().x / 2.f, enemy2_texture->getSize().y / 2.f);
+				eS->get_sprite().setScale(param::player_size/enemy2_texture->getSize().x, param::player_size/enemy2_texture->getSize().y);
 
-		} else if (info.type == Scissors){
-			eS->set_texure(enemy3_texture);
-			eS->get_sprite().setOrigin(enemy3_texture->getSize().x / 2.f, enemy3_texture->getSize().y / 2.f);
-			eS->get_sprite().setScale(param::player_size/enemy3_texture->getSize().x, param::player_size/enemy3_texture->getSize().y);
+			} else if (info.type == Scissors){
+				eS->set_texure(enemy3_texture);
+				eS->get_sprite().setOrigin(enemy3_texture->getSize().x / 2.f, enemy3_texture->getSize().y / 2.f);
+				eS->get_sprite().setScale(param::player_size/enemy3_texture->getSize().x, param::player_size/enemy3_texture->getSize().y);
+			}
+
+			enemy->add_component<PhysicsComponent>(&_map);
 		}
-
-		enemy->add_component<PhysicsComponent>(&_map);
 	}
 }
 
@@ -200,32 +203,49 @@ void PlayScene::unload() {
 void PlayScene::update(const float& dt) {
 	Scene::update(dt);
 
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::R))
 	{
-		if (!_map.cameraPoints.empty())
-		{
-			_camera.setPosition(_map.cameraPoints[currentCameraCenterPoint]);
+		// World/Cell size marker
+		const float worldSize{19.f * _map.cellSize};
 
-			currentCameraCenterPoint++;
+		int playerX = player->get_position().x;
+		int playerY = player->get_position().y;
 
-			if (currentCameraCenterPoint >= _map.cameraPoints.size())
-			{
-				currentCameraCenterPoint = 0;
-			}
-		}
+		float roomX = std::floor(playerX / worldSize);
+		float roomY = std::floor(playerY / worldSize);
+
+		float centerX = (roomX + 0.5f) * worldSize;
+		float centerY = (roomY + 0.5f) * worldSize;
+
+		_camera.setPosition({centerX, centerY});
 	}
+	
 
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::W) && _camera.position.y > 0.f)
-		_camera.move(0.f, -720.f + _map.cellSize);
+	// if (sf::Keyboard::isKeyPressed(sf::Keyboard::R))
+	// {
+	// 	if (!_map.cameraPoints.empty())
+	// 	{
+	// 		_camera.setPosition(_map.cameraPoints[currentCameraCenterPoint]);
+	//
+	// 		currentCameraCenterPoint++;
+	//
+	// 		if (currentCameraCenterPoint >= _map.cameraPoints.size())
+	// 		{
+	// 			currentCameraCenterPoint = 0;
+	// 		}
+	// 	}
+	// }
 
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::S) && _camera.position.y < 720.f)
-		_camera.move(0.f, 720.f - _map.cellSize);
-
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::A) && _camera.position.x > 0.f)
-		_camera.move(-720.f + _map.cellSize, 0.f);
-
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::D) && _camera.position.x < 720.f)
-		_camera.move(720.f - _map.cellSize, 0.f);
+	// if (sf::Keyboard::isKeyPressed(sf::Keyboard::W) && _camera.position.y > 0.f)
+	// 	_camera.move(0.f, -720.f + _map.cellSize);
+	//
+	// if (sf::Keyboard::isKeyPressed(sf::Keyboard::S) && _camera.position.y < 720.f)
+	// 	_camera.move(0.f, 720.f - _map.cellSize);
+	//
+	// if (sf::Keyboard::isKeyPressed(sf::Keyboard::A) && _camera.position.x > 0.f)
+	// 	_camera.move(-720.f + _map.cellSize, 0.f);
+	//
+	// if (sf::Keyboard::isKeyPressed(sf::Keyboard::D) && _camera.position.x < 720.f)
+	// 	_camera.move(720.f - _map.cellSize, 0.f);
 
 	// Helper function for showing character coordinates in terminal
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Tilde)) {

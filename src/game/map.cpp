@@ -27,10 +27,11 @@ void Map::CreateFromImage(const sf::Image& image)
                 grid[x][y] = 1;
             }
 
-            if (pixelColour == sf::Color::Blue || pixelColour == sf::Color::Red)
-            {
-                cameraPoints.push_back({cellSize * x + cellSize / 2.f, cellSize * y + cellSize / 2.f});
-            }
+            // Camera now handled in gameloop
+            // if (pixelColour == sf::Color::Blue || pixelColour == sf::Color::Red)
+            //  
+            //     cameraPoints.push_back({cellSize * x + cellSize / 2.f, cellSize * y + cellSize / 2.f});
+            // }
         }
     }
 
