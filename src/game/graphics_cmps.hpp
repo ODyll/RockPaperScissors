@@ -56,6 +56,7 @@ public:
 class TextComponent : public Component {
 public:
 	std::shared_ptr<sf::Text> text;
+	bool UI = false;
 
 	TextComponent(Entity* parent,
 							 const sf::Font& font,
@@ -64,12 +65,14 @@ public:
 							 sf::Color color = sf::Color::White,
 							 float x = 0.f,
 							 float y = 0.f,
-							 bool centered = false)
+							 bool centered = false, bool isUI = false)
 		: Component(parent), text(std::make_shared<sf::Text>()){
 		text->setFont(font);
 		text->setString(content);
 		text->setCharacterSize(fontSize);
 		text->setFillColor(color);
+
+		UI = isUI;
 
 		setPos(x, y, centered);
 	}

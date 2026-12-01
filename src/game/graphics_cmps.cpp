@@ -34,7 +34,11 @@ void SpriteComponent::render() { Renderer::queue(_sprite.get()); }
 
 void TextComponent::render() {
 	if (text) {
-		Renderer::queue(text.get());
+		if (UI) {
+			Renderer::queueUi(text.get());
+		} else {
+			Renderer::queue(text.get());
+		}
 	}
 }
 

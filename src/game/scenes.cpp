@@ -103,6 +103,8 @@ void PlayScene::load() {
 	player->add_component<KeyboardMovementComponent>();
 	player->add_component<PhysicsComponent>(&_map);
 
+
+	// HUD Loading
 	hudFont = std::make_shared<sf::Font>();
 	if (!hudFont->loadFromFile("resources/PolandCannedIntoKaito.ttf")) {
 		std::cerr << "Cannot find font file\n";
@@ -111,18 +113,35 @@ void PlayScene::load() {
 
 	auto hud_ent = make_entity();
 
-	// Save the text component into hud for now, can expand later
-	hud = hud_ent->add_component<TextComponent>(
-		*hudFont,
-		"HP: " + std::to_string(player->checkHealth()),
-		30,
-		sf::Color::White,
-		30,
-		30,
-		false
+	float x = 25;
+	float y = 25;
+	int fontSize = 28;
+	int elementGap = 15;
+
+	scoreText = hud_ent->add_component<TextComponent>(
+			*hudFont,
+			"Score: " ,//+ std::to_string(player->checkScore()),
+			fontSize,
+			sf::Color::White,
+			x,
+			y,
+			false, 
+			true
 	);
 
-	// Test enemy below
+	// Save the text component into hud for now, can expand later
+	hpText = hud_ent->add_component<TextComponent>(
+		*hudFont,
+		"HP: " + std::to_string(player->checkHealth()),
+		fontSize,
+		sf::Color::White,
+		x,
+		y + fontSize + elementGap,
+		false,
+		true
+	);
+	
+	// Load enemy textures
 	enemy1_texture = std::make_shared<sf::Texture>();
 	enemy1_texture->loadFromFile("resources/Game/NotBadRock2.png");
 
@@ -131,8 +150,6 @@ void PlayScene::load() {
 
 	enemy3_texture = std::make_shared<sf::Texture>();
 	enemy3_texture->loadFromFile("resources/Game/NotSoBadScissors.png");
-
-
 	
 	// Load map 
 	sf::Image mapImage;
@@ -220,10 +237,13 @@ void PlayScene::update(const float& dt) {
 	}
 
 	// Check player health and update hud.
-	if (player && hud) {
+	if (player && hpText && scoreText) {
 		int currHealth = player->checkHealth();
+		// int currScore = player->checkScore();
 
-		hud->updateText("HP: " + std::to_string(currHealth));
+		hpText->updateText("HP: " + std::to_string(currHealth));
+
+		// hud->updateScore("Score: ");
 	}
 }
 

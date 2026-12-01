@@ -9,4 +9,5 @@ namespace Renderer {
     void update(const float &);
     void queue(const sf::Drawable *s);
     void render();
+    void queueUi(const sf::Drawable *s);
 };
