@@ -70,7 +70,8 @@ void PlayScene::load() {
 	player_texture = std::make_shared<sf::Texture>();
 	player_texture->loadFromFile("resources/Game/PrettyBadCharacter-cape.png");
 
-	std::shared_ptr<Entity> player = make_entity();
+	// std::shared_ptr<Entity> player = make_entity();
+	player = make_entity();
 	player->set_position(sf::Vector2f(9.5 * _map.cellSize, 4.5 * _map.cellSize));
 
 
@@ -142,6 +143,13 @@ void PlayScene::update(const float& dt) {
 
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::D) && _camera.position.x < 720.f)
 		_camera.move(720.f - _map.cellSize, 0.f);
+
+	// Helper function for showing character coordinates in terminal
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Tilde)) {
+		sf::Vector2f position  = player->get_position();
+
+		std::cout << '\n' << "x: " << position.x << " y: " << position.y << '\n';
+	}
 }
 
 void PlayScene::render() {

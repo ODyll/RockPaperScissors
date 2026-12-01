@@ -47,6 +47,7 @@ public:
     void unload() override;
 
 private:
+    std::shared_ptr<Entity> player;
     std::shared_ptr<sf::Texture> player_texture;
     std::shared_ptr<sf::Texture> enemy1_texture;
     std::shared_ptr<sf::Texture> enemy2_texture;
