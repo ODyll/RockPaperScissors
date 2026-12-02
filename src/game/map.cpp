@@ -32,6 +32,21 @@ Map::Map(float cellSize) : cellSize(cellSize), grid()
         std::cout << "Failed to load texture";
         return;
     }
+
+    if (!grassTop.loadFromFile("resources/Game/grassTop.png")) {
+        std::cout << "Failed to load texture";
+        return;
+    }
+
+    if (!flowerTexture.loadFromFile("resources/Game/weirdFlower.png")) {
+        std::cout << "Failed to load texture";
+        return;
+    }
+
+    if (!hangingRandomness.loadFromFile("resources/Game/random.png")) {
+        std::cout << "Failed to load texture";
+        return;
+    }
 }
 
 void Map::CreateFromImage(const sf::Image& image)
@@ -54,45 +69,60 @@ void Map::CreateFromImage(const sf::Image& image)
             if (pixelColour == sf::Color::Black)
             {
                 grid[x][y] = 2;
-
-                if (Parameters::debug) {
-                    blackCount++;
-                }
             }
 
             if (pixelColour == sf::Color::Blue) {
                 grid[x][y] = 1;
-
-                if (Parameters::debug) {
-                    blueCount++;
-                }
             }
 
             if (Parameters::doors) {
                 if (pixelColour == sf::Color::Green) {
                     grid[x][y] = 3;
-
-                    if (Parameters::debug) {
-                        greenCount++;
-                    }
                 }
             }
 
             if (pixelColour == sf::Color::Red) {
                 grid[x][y] = 4;
-
-                if (Parameters::debug) {
-                    redCount++;
-                }
             }
 
-            // if (pixelColour == sf::Color::Cyan) {
-            //     grid[x][y] = 5;
-            //
-            //     if (Parameters::debug) {
-            //         cyanCount++;
-            //     }
-            // }
+            // Check for background tiles -> all cyan colour
+            if (pixelColour == sf::Color::Cyan || pixelColour == sf::Color::Yellow || pixelColour == sf::Color::Magenta) {
+                grid[x][y] = 0;
+                const sf::Texture* texture;
+
+                if (pixelColour == sf::Color::Cyan) {
+                    texture = &grassTop;
+                }
+                if (pixelColour == sf::Color::Yellow) {
+                    texture = &hangingRandomness;
+                }
+                if (pixelColour == sf::Color::Magenta) {
+                    texture = &flowerTexture;
+                }
+
+                sf::Sprite tile(*texture);
+
+                tile.setOrigin(
+                    texture->getSize().x / 2.f,
+                    texture->getSize().y / 2.f
+                );
+
+                tile.setPosition(
+                    cellSize * x + cellSize / 2.f,
+                    cellSize * y + cellSize / 2.f
+                );
+
+                tile.setScale(
+                    cellSize / texture->getSize().x,
+                    cellSize / texture->getSize().y
+                );
+
+                bgTiles.push_back(tile);
+
+                if (Parameters::debug) {
+                    cyanCount++;
+                }
+            }
 
             if (Parameters::debug) {
                 std::cout << "Black Count: " << blackCount << "\nBlue Count: " << blueCount << "\nGreen Count: " << greenCount << "\nRed Count: " << redCount << "\nCyan Count: " << cyanCount << '\n';
@@ -112,7 +142,6 @@ void Map::CreateFromImage(const sf::Image& image)
 void Map::Draw()
 {
     tiles.clear();
-
     for (size_t x = 0; x < grid.size(); x++)
     {
         for (size_t y = 0; y < grid[x].size(); y++)
@@ -130,9 +159,10 @@ void Map::Draw()
                     texture = &mudTexture;
                 } else if (pixel == 4) {
                     texture = &platformTopTile;
-                } else if (pixel == 5) {
-                    texture = &bottomTile;
                 }
+                // } else if (pixel == 5) {
+                //     texture = &flowerTexture;
+                // }
 
                 sf::Sprite tile(*texture);
 
@@ -154,6 +184,10 @@ void Map::Draw()
                 tiles.push_back(tile);
             }
         }
+    }
+    // Queue background tiles first
+    for (auto& tile : bgTiles) {
+        Renderer::queue(&tile);
     }
 
     for (auto& tile : tiles) {
