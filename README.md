@@ -1,4 +1,4 @@
-# RockPaperScissors
+![Photo of Title](resources/photos/logo.png)
 
 ## This game is platformer that takes inspiration from RockPaperScissors, and other games like Brawlhalla.
 --- 
