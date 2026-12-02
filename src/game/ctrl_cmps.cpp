@@ -14,15 +14,15 @@ void KeyboardMovementComponent::update(const float& dt) {
 
     auto sprite = _parent->get_components<SpriteComponent>();
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::A)) {
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
         direction.x -= 1.0f;
         sprite[0]->flipSprite(-1);
     }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::D)) {
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
         direction.x += 1.0f;
         sprite[0]->flipSprite(1);
     }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space)) {
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space) || sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
         _parent->get_components<PhysicsComponent>()[0]->jump();
     }
 
