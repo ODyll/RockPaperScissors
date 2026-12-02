@@ -51,9 +51,10 @@ public:
 private:
     std::shared_ptr<Entity> player;
     std::shared_ptr<sf::Texture> player_texture;
-    std::shared_ptr<sf::Texture> enemy1_texture;
-    std::shared_ptr<sf::Texture> enemy2_texture;
-    std::shared_ptr<sf::Texture> enemy3_texture;
+    std::shared_ptr<sf::Texture> rock_texture;
+    std::shared_ptr<sf::Texture> paper_texture;
+    std::shared_ptr<sf::Texture> scissors_texture;
+    std::shared_ptr<sf::Texture> boss_texture;
         
     Map _map;
     Camera _camera;

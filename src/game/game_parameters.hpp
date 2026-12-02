@@ -8,6 +8,7 @@ struct Parameters{
     static constexpr float gravity = 1200.f;
     static constexpr float player_speed = 500.f;
     static constexpr float player_size = cell_size * 1.75;
+    static constexpr float boss_size = cell_size * 2.00;
 
     static constexpr float enemy_speed = 200.f;
 

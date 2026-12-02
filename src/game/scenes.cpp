@@ -122,14 +122,17 @@ void PlayScene::load() {
       sf::Color::White, x, y + fontSize + elementGap, false, true);
 
   // Load enemy textures
-  enemy1_texture = std::make_shared<sf::Texture>();
-  enemy1_texture->loadFromFile("resources/Game/NotBadRock2.png");
+  rock_texture = std::make_shared<sf::Texture>();
+  rock_texture->loadFromFile("resources/Game/NotBadRock2.png");
 
-  enemy2_texture = std::make_shared<sf::Texture>();
-  enemy2_texture->loadFromFile("resources/Game/Paper.png");
+  paper_texture = std::make_shared<sf::Texture>();
+  paper_texture->loadFromFile("resources/Game/Paper.png");
 
-  enemy3_texture = std::make_shared<sf::Texture>();
-  enemy3_texture->loadFromFile("resources/Game/NotSoBadScissors.png");
+  scissors_texture = std::make_shared<sf::Texture>();
+  scissors_texture->loadFromFile("resources/Game/NotSoBadScissors.png");
+
+  boss_texture = std::make_shared<sf::Texture>();
+  boss_texture->loadFromFile("resources/Paper.png");
 
   // Load map
   sf::Image mapImage;
@@ -156,28 +159,35 @@ void PlayScene::load() {
 
       // Sets texture based on type
       if (info.type == Rock) {
-        eS->set_texure(enemy1_texture);
-        eS->get_sprite().setOrigin(enemy1_texture->getSize().x / 2.f,
-                                   enemy1_texture->getSize().y / 2.f);
+        eS->set_texure(rock_texture);
+        eS->get_sprite().setOrigin(rock_texture->getSize().x / 2.f,
+                                   rock_texture->getSize().y / 2.f);
         eS->get_sprite().setScale(
-            param::player_size / enemy1_texture->getSize().x,
-            param::player_size / enemy1_texture->getSize().y);
+            param::player_size / rock_texture->getSize().x,
+            param::player_size / rock_texture->getSize().y);
 
       } else if (info.type == Paper) {
-        eS->set_texure(enemy2_texture);
-        eS->get_sprite().setOrigin(enemy2_texture->getSize().x / 2.f,
-                                   enemy2_texture->getSize().y / 2.f);
+        eS->set_texure(paper_texture);
+        eS->get_sprite().setOrigin(paper_texture->getSize().x / 2.f,
+                                   paper_texture->getSize().y / 2.f);
         eS->get_sprite().setScale(
-            param::player_size / enemy2_texture->getSize().x,
-            param::player_size / enemy2_texture->getSize().y);
+            param::player_size / paper_texture->getSize().x,
+            param::player_size / paper_texture->getSize().y);
 
       } else if (info.type == Scissors) {
-        eS->set_texure(enemy3_texture);
-        eS->get_sprite().setOrigin(enemy3_texture->getSize().x / 2.f,
-                                   enemy3_texture->getSize().y / 2.f);
+        eS->set_texure(scissors_texture);
+        eS->get_sprite().setOrigin(scissors_texture->getSize().x / 2.f,
+                                   scissors_texture->getSize().y / 2.f);
         eS->get_sprite().setScale(
-            param::player_size / enemy3_texture->getSize().x,
-            param::player_size / enemy3_texture->getSize().y);
+            param::player_size / scissors_texture->getSize().x,
+            param::player_size / scissors_texture->getSize().y);
+      } else if (info.type == Boss) {
+        eS->set_texure(boss_texture);
+        eS->get_sprite().setOrigin(boss_texture->getSize().x / 2.f,
+                                   boss_texture->getSize().y / 2.f);
+        eS->get_sprite().setScale(
+            param::boss_size / boss_texture->getSize().x,
+            param::boss_size / boss_texture->getSize().y);
       }
 
       enemy->add_component<PhysicsComponent>(&_map);
@@ -193,6 +203,7 @@ void PlayScene::update(const float &dt) {
 
   {
     // World/Cell size marker
+    // 18.f = new room size
     const float worldSize{18.f * _map.cellSize};
 
     int playerX = player->get_position().x;

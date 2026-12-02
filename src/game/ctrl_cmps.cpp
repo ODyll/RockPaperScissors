@@ -35,14 +35,17 @@ KeyboardMovementComponent::KeyboardMovementComponent(Entity* p)
     : _speed(param::player_speed), Component(p) {}
 
 
-// Enemy movement logic -> Simple following logic using the x axis to gauge distance
 // TODO: Make this work using overall distance instead of just using the x axis
 void EnemyMovementComponent::update(const float& dt) {
+    int currPosition = _parent->get_position().x;
+
     sf::Vector2f dir(0.0f, 0.0f);
 
     float e_p_distance = pEnemyTarget->get_position().x - _parent->get_position().x;
 
-    std::cout << "\n" << e_p_distance;
+    // if (debug) {
+    //     std::cout << "\n" << e_p_distance;
+    // }
 
     auto sprite = _parent->get_components<SpriteComponent>();
 
@@ -57,6 +60,24 @@ void EnemyMovementComponent::update(const float& dt) {
         sprite[0]->flipSprite(-1);
     } else {
         dir.x = 0.f;
+    }
+
+    // If enemy is moving, start timer to check if they are walking into a wall
+    // They then jump if they move less than 5 pixels in 1 second.
+    if (dir.x != 0.f) {
+        timer += dt;
+
+        if (timer >= 1.0f) {
+            float currentX = _parent->get_position().x;
+            if (currentX - prevDistanceCheck <= 5.0f) {
+                _parent->get_components<PhysicsComponent>()[0]->jump();
+            }
+        }
+
+        moving = true;
+    } else {
+        timer = 0.f;
+        prevDistanceCheck = _parent->get_position().x;
     }
 
     _parent->get_components<PhysicsComponent>()[0]->move(dir * _speed * dt);

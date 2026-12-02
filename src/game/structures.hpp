@@ -1,7 +1,8 @@
 #include <string.h>
 
+
 // Enum to hold enemy types
-enum enemyType { Rock, Paper, Scissors };
+enum enemyType { Rock, Paper, Scissors, Boss };
 
 // Struct to hold enemy details like the room they are part of and the type.
 struct enemyDetails {
@@ -15,6 +16,7 @@ const std::vector<enemyDetails> enemies = {
     // Room 1
     {{192.422f, 644.992f}, Rock, 1},
     {{550.505f, 644.992f}, Paper, 1},
+    {{1796.31f, 1244.71f}, Boss, 4},
 };
 
 
