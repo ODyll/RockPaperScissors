@@ -60,7 +60,7 @@ private:
     unsigned currentCameraCenterPoint = 0;
 
     // Add new hud elements below
-    std::shared_ptr<sf::Font> hudFont;
+    std::shared_ptr<sf::Font> mainFont;
     std::shared_ptr<TextComponent> scoreText;
     std::shared_ptr<TextComponent> hpText;
 

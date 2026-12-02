@@ -68,6 +68,19 @@ void MenuScene::unload() {}
 //
 
 void PlayScene::load() {
+  mainFont = std::make_shared<sf::Font>();
+  if (!mainFont->loadFromFile("resources/PolandCannedIntoKaito.ttf")) {
+    std::cerr << "Cannot find font file\n";
+    return;
+  }
+
+  // Game text -> Marker
+  for (auto& msg: gameMessages) {
+    auto text_ent = make_entity();
+    auto text_comp = text_ent->add_component<TextComponent>(
+      *mainFont, msg.txt, 16, sf::Color::White, msg.pos.x, msg.pos.y, true, false
+    );
+  }
 
   // Create player
   player_texture = std::make_shared<sf::Texture>();
@@ -89,11 +102,7 @@ void PlayScene::load() {
   player->add_component<PhysicsComponent>(&_map);
 
   // HUD Loading
-  hudFont = std::make_shared<sf::Font>();
-  if (!hudFont->loadFromFile("resources/PolandCannedIntoKaito.ttf")) {
-    std::cerr << "Cannot find font file\n";
-    return;
-  }
+  
 
   auto hud_ent = make_entity();
 
@@ -103,13 +112,13 @@ void PlayScene::load() {
   int elementGap = 15;
 
   scoreText = hud_ent->add_component<TextComponent>(
-      *hudFont,
+      *mainFont,
       "Score: ", //+ std::to_string(player->checkScore()),
       fontSize, sf::Color::White, x, y, false, true);
 
   // Save the text component into hud for now, can expand later
   hpText = hud_ent->add_component<TextComponent>(
-      *hudFont, "HP: " + std::to_string(player->checkHealth()), fontSize,
+      *mainFont, "HP: " + std::to_string(player->checkHealth()), fontSize,
       sf::Color::White, x, y + fontSize + elementGap, false, true);
 
   // Load enemy textures
@@ -172,6 +181,7 @@ void PlayScene::load() {
       }
 
       enemy->add_component<PhysicsComponent>(&_map);
+
     }
   }
 }

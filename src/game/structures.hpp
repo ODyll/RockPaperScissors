@@ -1,3 +1,5 @@
+#include <string.h>
+
 // Enum to hold enemy types
 enum enemyType { Rock, Paper, Scissors };
 
@@ -15,3 +17,13 @@ const std::vector<enemyDetails> enemies = {
     {{550.505f, 644.992f}, Paper, 1},
 };
 
+
+struct gameText {
+  std::string txt;
+  sf::Vector2f pos;
+};
+
+// Put game text here
+const std::vector<gameText> gameMessages = {
+  {"Welcome to Rock, Paper, Scissors!", {425.803f, 200.072f}},
+};
