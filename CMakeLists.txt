@@ -40,7 +40,7 @@ add_library(engine STATIC
     lib/engine/ecm.cpp
     lib/engine/graphics_cmps.cpp
     lib/engine/physics.cpp
-    src/game/camera.cpp
+    lib/engine/camera.cpp
     src/game/map.cpp
 )
 
