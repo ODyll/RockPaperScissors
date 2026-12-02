@@ -13,12 +13,12 @@ void PhysicsComponent::update(const float& dt) {
 
 // Player jump
 void PhysicsComponent::jump() {
-    static sf::Clock jump_clock;
-    if (_velocity_y == 0.0f && jump_clock.getElapsedTime().asSeconds() > 0.1f) {
+    if (onGround) {
         _velocity_y = -param::player_jump;
-        jump_clock.restart();
+        onGround = false;
     }
 }
+
 
 // Initialises the component.
 PhysicsComponent::PhysicsComponent(Entity* p, Map* map)
@@ -28,8 +28,8 @@ PhysicsComponent::PhysicsComponent(Entity* p, Map* map)
 bool PhysicsComponent::valid_move(const sf::Vector2f& pos) {
     float rDown = param::player_size / 2;
     float rUp = param::player_size / 2 * 0.6;
-    float rLeft = param::player_size / 2 * 0.7;
-    float rRight = param::player_size / 2 * 0.7;
+    float rLeft = param::player_size / 2 * 0.6;
+    float rRight = param::player_size / 2 * 0.6;
 
 
     sf::Vector2f centre(pos.x, pos.y);
@@ -50,13 +50,62 @@ bool PhysicsComponent::valid_move(const sf::Vector2f& pos) {
 }
 
 // Moves the component's parent.
-void PhysicsComponent::move(const sf::Vector2f& p) {
-    auto new_pos = _parent->get_position() + p;
-    if (valid_move(new_pos)) {
-        _parent->set_position(new_pos);
-    } else if (_velocity_y > 0.0f) {
+void PhysicsComponent::move(const sf::Vector2f& movement) {
+    sf::Vector2f currentPos = _parent->get_position();
+
+    // Horizontal movement
+    sf::Vector2f horizontalPos(
+        currentPos.x + movement.x,
+        currentPos.y
+    );
+
+    if (valid_move(horizontalPos)) {
+        currentPos.x = horizontalPos.x;
+    }
+    else {
+        float pixelStep = 0;
+
+        if (movement.x > 0) {
+            pixelStep = 1;
+        }
+        else {
+            pixelStep = -1;
+        }
+
+        //Checks how many pixels closer we can get to a wall then sets the position as close as possible
+        while (true) {
+            float nextX = currentPos.x + pixelStep;
+
+            if (!valid_move({ nextX, currentPos.y })) {
+                break;
+            }
+
+            currentPos.x = nextX;
+        }
+    }
+
+
+    // Vertical movement
+    sf::Vector2f verticalPos(
+        currentPos.x,
+        currentPos.y + movement.y
+    );
+
+    if (valid_move(verticalPos)) {
+        currentPos.y = verticalPos.y;
+        if (movement.y > 0.0f) {
+            onGround = false;
+        }
+    }
+    else {
+        if (movement.y > 0.0f) {
+            onGround = true;
+        }
+
         _velocity_y = 0.0f;
     }
+
+    _parent->set_position(currentPos);
 }
 
 // Moves the component's parent.
