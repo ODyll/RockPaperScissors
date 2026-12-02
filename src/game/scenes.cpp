@@ -35,6 +35,19 @@ void MenuScene::load() {
     return;
   }
 
+  bgTexture = std::make_shared<sf::Texture>();
+  if (!bgTexture->loadFromFile("resources/deathpaper.png")) {
+    std::cerr << "Cannot find that file";
+    return;
+  }
+
+  auto bg_ent = make_entity();
+  auto bg_comp = bg_ent->add_component<SpriteComponent>();
+  bg_comp->set_texure(bgTexture);
+  bg_comp->get_sprite().setOrigin(bgTexture->getSize().x / 2.f,
+                                  bgTexture->getSize().y / 2.f);
+  bg_ent->set_position(sf::Vector2f(param::game_width / 2.f, param::game_height / 2.f));
+
   auto title_ent = make_entity();
   auto title_comp = title_ent->add_component<TextComponent>(
       *font, "RockPaperScissors", 50, sf::Color::White, param::game_width / 2.f,
@@ -256,16 +269,19 @@ void EndingScene::load() {
     return;
   }
 
+  // Makes title
   auto title_ent = make_entity();
   auto title_comp = title_ent->add_component<TextComponent>(
       *font, "RockPaperScissors", 50, sf::Color::White, param::game_width / 2.f,
       45, true);
 
+  // Makes ending text
   auto text_ent = make_entity();
   auto text_comp = text_ent->add_component<TextComponent>(
       *font, "Game Over!", 45, sf::Color::Red, param::game_width / 2.f,
       param::game_height / 2.f, true);
 
+  // Makes press to start
   auto prompt_ent = make_entity();
   auto prompt_comp = prompt_ent->add_component<TextComponent>(
       *font, "Press enter to start...", 35, sf::Color::White,

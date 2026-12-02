@@ -20,6 +20,8 @@ private:
     // std::shared_ptr<sf::Font> subFont;
     std::shared_ptr<TextComponent> title;
     // std::shared_ptr<TextComponent> options;
+    std::shared_ptr<sf::Texture> bgTexture;
+    std::shared_ptr<SpriteComponent> bgSprite;
 };
 
 class EndingScene : public Scene {
