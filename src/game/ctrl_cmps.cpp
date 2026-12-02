@@ -15,11 +15,11 @@ void KeyboardMovementComponent::update(const float& dt) {
 
     auto sprite = _parent->get_components<SpriteComponent>();
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::A)) {
         direction.x -= 1.0f;
         sprite[0]->flipSprite(-1);
     }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::D)) {
         direction.x += 1.0f;
         sprite[0]->flipSprite(1);
     }

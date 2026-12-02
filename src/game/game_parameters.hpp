@@ -22,5 +22,6 @@ struct Parameters{
     static constexpr char const* level_2 = "resources/levels/level_2.txt";
 
     static constexpr bool enabledEnemies = true;
+    static constexpr bool doors = false;
     static constexpr bool debug = true;
 };

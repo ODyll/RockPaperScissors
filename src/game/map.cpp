@@ -17,6 +17,21 @@ Map::Map(float cellSize) : cellSize(cellSize), grid()
         std::cout << "Failed to load texture";
         return;
     }
+
+    if (!mossTexture.loadFromFile("resources/TestBlock.png")) {
+        std::cout << "Failed to load texture";
+        return;
+    }
+
+    if (!platformTopTile.loadFromFile("resources/Game/TestTopTile.png")) {
+        std::cout << "Failed to load texture";
+        return;
+    }
+
+    if (!bottomTile.loadFromFile("resources/Game/bottomTile.png")) {
+        std::cout << "Failed to load texture";
+        return;
+    }
 }
 
 void Map::CreateFromImage(const sf::Image& image)
@@ -25,9 +40,11 @@ void Map::CreateFromImage(const sf::Image& image)
     cameraPoints.clear();
 
     // Used for debugging
-    int yellowCount = 0;
+    int redCount = 0;
     int blackCount = 0;
     int blueCount = 0;
+    int greenCount = 0;
+    int cyanCount = 0;
 
     for (size_t x = 0; x < grid.size(); x++)
     {
@@ -51,8 +68,34 @@ void Map::CreateFromImage(const sf::Image& image)
                 }
             }
 
+            if (Parameters::doors) {
+                if (pixelColour == sf::Color::Green) {
+                    grid[x][y] = 3;
+
+                    if (Parameters::debug) {
+                        greenCount++;
+                    }
+                }
+            }
+
+            if (pixelColour == sf::Color::Red) {
+                grid[x][y] = 4;
+
+                if (Parameters::debug) {
+                    redCount++;
+                }
+            }
+
+            // if (pixelColour == sf::Color::Cyan) {
+            //     grid[x][y] = 5;
+            //
+            //     if (Parameters::debug) {
+            //         cyanCount++;
+            //     }
+            // }
+
             if (Parameters::debug) {
-                std::cout << "Black Count: " << blackCount << "\nBlue Count: " << blueCount << '\n';
+                std::cout << "Black Count: " << blackCount << "\nBlue Count: " << blueCount << "\nGreen Count: " << greenCount << "\nRed Count: " << redCount << "\nCyan Count: " << cyanCount << '\n';
             }
 
             // Camera now handled in gameloop
@@ -80,9 +123,15 @@ void Map::Draw()
                 const sf::Texture* texture = &mudTexture;
 
                 if (pixel == 1) {
-                    texture = &mudTexture;
-                } else if (pixel == 2) {
                     texture = &stoneTexture;
+                } else if (pixel == 2) {
+                    texture = &mossTexture;
+                } else if (pixel == 3) {
+                    texture = &mudTexture;
+                } else if (pixel == 4) {
+                    texture = &platformTopTile;
+                } else if (pixel == 5) {
+                    texture = &bottomTile;
                 }
 
                 sf::Sprite tile(*texture);

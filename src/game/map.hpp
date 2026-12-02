@@ -12,6 +12,9 @@ public:
 
 	sf::Texture mudTexture;
 	sf::Texture stoneTexture;
+	sf::Texture mossTexture;
+	sf::Texture platformTopTile;
+	sf::Texture bottomTile;
 
 	std::vector<std::vector<int>> grid;
 	std::vector<sf::Sprite> tiles;
