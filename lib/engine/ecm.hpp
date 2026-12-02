@@ -9,7 +9,7 @@ class Entity {
 private:
   // Entity Health, default is 100, could be changed.
   int pHealth = 100;
-
+  // std::shared_ptr<SpriteComponent> sprite;
 public:
   Entity(){}
   virtual ~Entity();

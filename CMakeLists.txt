@@ -38,6 +38,7 @@ add_library(engine STATIC
     lib/engine/game_system.cpp
     lib/engine/renderer.cpp
     lib/engine/ecm.cpp
+    lib/engine/graphics_cmps.cpp
     lib/engine/physics.cpp
     src/game/camera.cpp
     src/game/map.cpp
@@ -61,7 +62,6 @@ target_link_libraries(engine
 add_executable(RockPaperScissors WIN32
     src/main.cpp
     src/game/scenes.cpp
-    src/game/graphics_cmps.cpp
     src/game/ctrl_cmps.cpp
     src/game/physics_cmps.cpp
 )
