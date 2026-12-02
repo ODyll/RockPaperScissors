@@ -3,6 +3,7 @@
 #include "game_system.hpp"
 #include "physics_cmps.hpp"
 #include "graphics_cmps.hpp"
+#include <iostream>
 
 using gs = GameSystem;
 using param = Parameters;
@@ -35,17 +36,23 @@ KeyboardMovementComponent::KeyboardMovementComponent(Entity* p)
 
 
 // Enemy movement logic -> Simple following logic using the x axis to gauge distance
+// TODO: Make this work using overall distance instead of just using the x axis
 void EnemyMovementComponent::update(const float& dt) {
     sf::Vector2f dir(0.0f, 0.0f);
 
     float e_p_distance = pEnemyTarget->get_position().x - _parent->get_position().x;
 
+    std::cout << "\n" << e_p_distance;
+
     auto sprite = _parent->get_components<SpriteComponent>();
 
-    if (e_p_distance > 10.0f) {
+    // Pixelss........
+    // Player is to the right
+    if (e_p_distance > 0.f && e_p_distance <= 125.f ) {
         dir.x = 1.0f;
         sprite[0]->flipSprite(1);
-    } else if (e_p_distance < -10.0f) {
+    // Player is to the left
+    } else if (e_p_distance < 0.f && e_p_distance >= -125.f) {
         dir.x = -1.0f;
         sprite[0]->flipSprite(-1);
     } else {

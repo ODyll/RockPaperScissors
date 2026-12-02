@@ -9,29 +9,13 @@
 #include <cmath>
 #include <iostream>
 #include <string>
+#include "structures.hpp"
 
 using gs = GameSystem;
 using param = Parameters;
 
 std::shared_ptr<Scene> Scenes::menu;
 std::shared_ptr<Scene> Scenes::play;
-
-// Enum to hold enemy types
-enum enemyType { Rock, Paper, Scissors };
-
-// Struct to hold enemy details like the room they are part of and the type.
-struct enemyDetails {
-  sf::Vector2f pos;
-  enemyType type;
-  int room;
-};
-
-// Vector of enemy locations
-const std::vector<enemyDetails> enemies = {
-    // Room 1
-    {{192.422f, 644.992f}, Rock, 1},
-    {{550.505f, 644.992f}, Paper, 1},
-};
 
 // Handles Main Menu Scene Logic
 void MenuScene::update(const float &dt) {

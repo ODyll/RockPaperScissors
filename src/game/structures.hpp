@@ -1,0 +1,17 @@
+// Enum to hold enemy types
+enum enemyType { Rock, Paper, Scissors };
+
+// Struct to hold enemy details like the room they are part of and the type.
+struct enemyDetails {
+  sf::Vector2f pos;
+  enemyType type;
+  int room;
+};
+
+// Vector of Enemies
+const std::vector<enemyDetails> enemies = {
+    // Room 1
+    {{192.422f, 644.992f}, Rock, 1},
+    {{550.505f, 644.992f}, Paper, 1},
+};
+
