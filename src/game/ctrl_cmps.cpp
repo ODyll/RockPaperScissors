@@ -3,7 +3,6 @@
 #include "game_system.hpp"
 #include "physics_cmps.hpp"
 #include "graphics_cmps.hpp"
-#include <iostream>
 
 using gs = GameSystem;
 using param = Parameters;
@@ -42,10 +41,6 @@ void EnemyMovementComponent::update(const float& dt) {
     sf::Vector2f dir(0.0f, 0.0f);
 
     float e_p_distance = pEnemyTarget->get_position().x - _parent->get_position().x;
-
-    // if (debug) {
-    //     std::cout << "\n" << e_p_distance;
-    // }
 
     auto sprite = _parent->get_components<SpriteComponent>();
 

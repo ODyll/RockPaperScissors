@@ -191,7 +191,6 @@ void PlayScene::load() {
       }
 
       enemy->add_component<PhysicsComponent>(&_map);
-
     }
   }
 }

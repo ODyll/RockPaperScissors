@@ -6,10 +6,12 @@
 class Component; //forward declare
 
 class Entity {
-private:
+protected:
   // Entity Health, default is 100, could be changed.
   int pHealth = 100;
+  int pMovespeed = 30;
   // std::shared_ptr<SpriteComponent> sprite;
+
 public:
   Entity(){}
   virtual ~Entity();
@@ -56,8 +58,8 @@ public:
   int checkHealth();
 
   const sf::Vector2f &get_position() const;
-  void set_position(const sf::Vector2f &position);
   bool is_for_deletion() const;
+  void set_position(const sf::Vector2f &position);
   float get_rotation() const;
   void set_rotation(float rotation);
   bool is_alive() const;
