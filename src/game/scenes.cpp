@@ -36,7 +36,8 @@ void MenuScene::load() {
   }
 
   bgTexture = std::make_shared<sf::Texture>();
-  if (!bgTexture->loadFromFile("resources/deathpaper.png")) {
+  // resources/deathpaper.png -> Other wallpaper
+  if (!bgTexture->loadFromFile("resources/imnotsureaboutthis.png")) {
     std::cerr << "Cannot find that file";
     return;
   }
