@@ -1,3 +1,4 @@
+#pragma once
 #include <string.h>
 
 // Enum to hold enemy types

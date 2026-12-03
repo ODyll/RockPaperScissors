@@ -64,7 +64,7 @@ Enemy::Enemy(Map* map,
   // Create all player components and bind to mvs
   sprite = add_component<SpriteComponent>();
   physicsComp = add_component<PhysicsComponent>(map);
-  movement = add_component<EnemyMovementComponent>(this, pEnemyPlayer);
+  movement = add_component<EnemyMovementComponent>(pTarget);
 
   // Setup sprite
   sprite->set_texure(texture);
@@ -79,18 +79,6 @@ Enemy::Enemy(Map* map,
 
 }
 
-void Player::update(const float &dt) {
+void Enemy::update(const float &dt) {
   Entity::update(dt);
 }
-
-int Player::checkHealth() {
-  return pHealth;
-}
-
-int Player::checkScore() {
-  return pScore;
-}
-
-
-
-
