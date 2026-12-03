@@ -1,4 +1,5 @@
 #include "entities.hpp"
+#include "structures.hpp"
 
 Player::Player(Map* map, 
          const std::string& texturePath,
@@ -45,21 +46,16 @@ int Player::checkScore() {
 
 //
 Enemy::Enemy(Map* map, 
-         const std::string& texturePath,
-         int health,
-         int moveSpeed,
-         sf::Vector2f spawnPos,
          std::shared_ptr<Player> enemyPlayer,
          enemyDetails details)
         : texture(std::make_shared<sf::Texture>()),
           pDetails(details),
           pTarget(enemyPlayer)
 {
-  pHealth = health;
-  pMovespeed = moveSpeed;
+  pHealth = details.health;
 
   // Load player texture
-  texture->loadFromFile(texturePath);
+  setTexture();
 
   // Create all player components and bind to mvs
   sprite = add_component<SpriteComponent>();
@@ -75,10 +71,25 @@ Enemy::Enemy(Map* map,
                            Parameters::player_size / texture->getSize().y);
 
   // Set spawn position
-  set_position(sf::Vector2f(spawnPos.x * map->cellSize, spawnPos.y * map->cellSize));
-
+  set_position(pDetails.pos);
 }
 
 void Enemy::update(const float &dt) {
   Entity::update(dt);
+}
+
+void Enemy::setTexture() {
+  if (pDetails.type == Rock) {
+    texture = std::make_shared<sf::Texture>();
+    // texture->loadFromFile("resources/Game/NotBadRock2.png");
+    texture->loadFromFile("resources/Rock.png");
+  } else if (pDetails.type == Paper) {
+    texture = std::make_shared<sf::Texture>();
+    // texture->loadFromFile("resources/Game/Paper.png");
+    texture->loadFromFile("resources/Paper.png");
+  } else if (pDetails.type == Scissors) {
+    texture = std::make_shared<sf::Texture>();
+    // texture->loadFromFile("resources/Game/NotSoBadScissors.png");
+    texture->loadFromFile("resources/Scissors.png");
+  }
 }

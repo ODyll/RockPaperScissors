@@ -44,7 +44,6 @@ private:
   std::shared_ptr<EnemyMovementComponent> movement;
 
   enemyDetails pDetails;
-  sf::Vector2f pSpawnPos;
 
   std::shared_ptr<Player> pTarget;
 
@@ -52,10 +51,6 @@ private:
 
 public:
   Enemy(Map* map, 
-         const std::string& texturePath,
-         int health,
-         int moveSpeed,
-         sf::Vector2f spawnPos,
          std::shared_ptr<Player> enemy,
          enemyDetails target);
 
@@ -65,5 +60,6 @@ public:
   int checkHealth();
   void increaseScore();
   void decreaseHealth(int damage);
+  void setTexture();
 };
 

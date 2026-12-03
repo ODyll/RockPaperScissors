@@ -8,6 +8,7 @@
 #include "renderer.hpp"
 #include <cmath>
 #include <iostream>
+#include <memory>
 #include <string>
 #include "structures.hpp"
 #include "hud.hpp"
@@ -105,19 +106,6 @@ void PlayScene::load() {
 
   _entities.list.push_back(hud);
 
-  // Load enemy textures
-  rock_texture = std::make_shared<sf::Texture>();
-  rock_texture->loadFromFile("resources/Game/NotBadRock2.png");
-
-  paper_texture = std::make_shared<sf::Texture>();
-  paper_texture->loadFromFile("resources/Game/Paper.png");
-
-  scissors_texture = std::make_shared<sf::Texture>();
-  scissors_texture->loadFromFile("resources/Game/NotSoBadScissors.png");
-
-  boss_texture = std::make_shared<sf::Texture>();
-  boss_texture->loadFromFile("resources/Paper.png");
-
   // Load map
   sf::Image mapImage;
 
@@ -132,49 +120,13 @@ void PlayScene::load() {
   if (param::enabledEnemies) {
     // Load enemies -> Can improve this, as all enemies are the same currently
     for (auto &info : enemies) {
-      std::shared_ptr<Entity> enemy = make_entity();
+      std::shared_ptr<Enemy> enemy = std::make_shared<Enemy>(
+        &_map,
+        player,
+        info
+      );
 
-      enemy->set_position(info.pos);
-      enemy->add_component<EnemyMovementComponent>(player);
-      enemy->setHealth(
-          50); // Sets enemy health to 50, could be moved into struct at TOF.
-
-      auto eS = enemy->add_component<SpriteComponent>();
-
-      // Sets texture based on type
-      if (info.type == Rock) {
-        eS->set_texure(rock_texture);
-        eS->get_sprite().setOrigin(rock_texture->getSize().x / 2.f,
-                                   rock_texture->getSize().y / 2.f);
-        eS->get_sprite().setScale(
-            param::player_size / rock_texture->getSize().x,
-            param::player_size / rock_texture->getSize().y);
-
-      } else if (info.type == Paper) {
-        eS->set_texure(paper_texture);
-        eS->get_sprite().setOrigin(paper_texture->getSize().x / 2.f,
-                                   paper_texture->getSize().y / 2.f);
-        eS->get_sprite().setScale(
-            param::player_size / paper_texture->getSize().x,
-            param::player_size / paper_texture->getSize().y);
-
-      } else if (info.type == Scissors) {
-        eS->set_texure(scissors_texture);
-        eS->get_sprite().setOrigin(scissors_texture->getSize().x / 2.f,
-                                   scissors_texture->getSize().y / 2.f);
-        eS->get_sprite().setScale(
-            param::player_size / scissors_texture->getSize().x,
-            param::player_size / scissors_texture->getSize().y);
-      } else if (info.type == Boss) {
-        eS->set_texure(boss_texture);
-        eS->get_sprite().setOrigin(boss_texture->getSize().x / 2.f,
-                                   boss_texture->getSize().y / 2.f);
-        eS->get_sprite().setScale(
-            param::boss_size / boss_texture->getSize().x,
-            param::boss_size / boss_texture->getSize().y);
-      }
-
-      enemy->add_component<PhysicsComponent>(&_map);
+      _entities.list.push_back(enemy);
     }
   }
 }
