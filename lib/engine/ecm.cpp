@@ -69,7 +69,8 @@ void Entity::set_alive(bool alive){
 void Entity::set_for_delete(){
   _for_deletion = true;
   _alive = false;
-  _visible = false;}
+  _visible = false;
+}
 
 
 // Both read/write _visible var, render is only called on true variants.

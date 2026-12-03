@@ -79,9 +79,6 @@ void Player::update(const float &dt) {
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num3)) {
     changeWeapon(Scissors);
   }
-
-  if (pHealth <= 0) {
-  }
 }
 
 int Player::checkHealth() { return pHealth; }
@@ -90,9 +87,12 @@ int Player::checkScore() { return pScore; }
 
 void Player::decreaseHealth(int health) { pHealth -= health; }
 
+void Player::increaseScore(int score) {
+  pScore += score;
+}
+
 enemyType Player::currentWeapon() { return pWeapon; }
 
-//
 Enemy::Enemy(Map *map, std::shared_ptr<Player> enemyPlayer,
              enemyDetails details)
     : texture(std::make_shared<sf::Texture>()), pDetails(details),
@@ -120,6 +120,10 @@ Enemy::Enemy(Map *map, std::shared_ptr<Player> enemyPlayer,
 }
 
 void Enemy::update(const float &dt) {
+
+  if (isDead) {
+    return;
+  }
   Entity::update(dt);
   // Attacking logic below -> For both player & enemy
 
@@ -139,20 +143,23 @@ void Enemy::update(const float &dt) {
     if (checkWeapon(pTarget->currentWeapon(), pDetails.type)) {
       // Damage to enemy
       pHealth -= 100;
-      cooldown = 3.f;
-      if (pHealth <= 0) {
-        set_for_delete();
-      }
+      cooldown = 1.5f;
+      pTarget->increaseScore(10);
       // Damage to player
     } else if (!(pTarget->currentWeapon() == pDetails.type)) {
       pTarget->decreaseHealth(20);
-      cooldown = 3.f;
+      cooldown = 1.5f;
     }
   }
 
   if (pHealth <= 0) {
-    set_for_delete();
+    setDead();
   }
+}
+
+void Enemy::setDead() {
+  isDead = true;
+  sprite->get_sprite().setColor(sf::Color(255, 255, 255, 0));
 }
 
 void Enemy::setTexture() {

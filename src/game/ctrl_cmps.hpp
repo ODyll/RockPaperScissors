@@ -1,5 +1,6 @@
 #pragma once
 #include "ecm.hpp"
+#include "helper.hpp"
 
 // A component to allow basic movement behaviour
 class KeyboardMovementComponent : public Component {

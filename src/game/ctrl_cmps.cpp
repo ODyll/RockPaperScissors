@@ -45,17 +45,22 @@ void EnemyMovementComponent::update(const float& dt) {
     auto sprite = _parent->get_components<SpriteComponent>();
 
     // Pixelss........
-    // Player is to the right
-    if (e_p_distance > 0.f && e_p_distance <= 125.f ) {
-        dir.x = 1.0f;
-        sprite[0]->flipSprite(1);
-    // Player is to the left
-    } else if (e_p_distance < 0.f && e_p_distance >= -125.f) {
-        dir.x = -1.0f;
-        sprite[0]->flipSprite(-1);
+    float distance = distanceBetweenVecs(pEnemyTarget->get_position(), _parent->get_position());
+
+    // Handles following logic, sprite flipping
+    if (distance > 0.f && distance <= 200.f ) {
+        if (e_p_distance > 3.f)
+        {
+            dir.x = 1.0f;
+            sprite[0]->flipSprite(1);
+        } else if(e_p_distance < -3.f) {
+            dir.x = -1.0f;
+        } else {
+            dir.x = 0.f;
+        }
     } else {
         dir.x = 0.f;
-    }
+    };
 
     // If enemy is moving, start timer to check if they are walking into a wall
     // They then jump if they move less than 5 pixels in 1 second.

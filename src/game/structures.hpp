@@ -18,6 +18,11 @@ const std::vector<enemyDetails> enemies = {
     {{192.422f, 644.992f}, Rock, 60, 1},
     {{550.505f, 644.992f}, Paper, 100, 1},
     {{1796.31f, 1244.71f}, Boss, 200, 4},
+    {{101.283f, 485.f}, Rock, 60, 1},
+    {{70.8829f, 205.758f}, Paper, 60, 1},
+    {{844.3f, 245.774f}, Scissors, 60, 1},
+    {{1144.23f, 365.f}, Paper, 60, 1},
+    
 };
 
 struct gameText {
@@ -27,5 +32,6 @@ struct gameText {
 
 // Put game text here
 const std::vector<gameText> gameMessages = {
-  {"Welcome to Rock, Paper, Scissors!", {425.803f, 200.072f}},
+  {"1. Rock 2. Paper 3. Scissors" , {425.803f, 200.072f}},
+  {"Don't lose!" , {425.803f, 250.072f}},
 };

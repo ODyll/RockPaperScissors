@@ -66,9 +66,10 @@ private:
   std::shared_ptr<Player> pTarget;
 
   int pHealth = 100;
+  bool isDead = false;
 
   // cooldown for attacking
-  float cooldown = 3.f;
+  float cooldown = 1.5f;
 
 public:
   Enemy(Map* map, 
@@ -85,5 +86,7 @@ public:
 
   bool nextToPlayer();
   bool checkWeapon(enemyType playerWeapon, enemyType target);
+
+  void setDead();
 };
 
