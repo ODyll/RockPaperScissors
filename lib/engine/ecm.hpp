@@ -3,14 +3,13 @@
 #include <SFML/Graphics.hpp>
 #include <memory>
 
-class Component; //forward declare
+class Component;
 
 class Entity {
 protected:
   // Entity Health, default is 100, could be changed.
   int pHealth = 100;
   int pMovespeed = 30;
-  // std::shared_ptr<SpriteComponent> sprite;
 
 public:
   Entity(){}

@@ -4,6 +4,8 @@
 #include "camera.hpp"
 #include "graphics_cmps.hpp"
 #include "game_parameters.hpp"
+#include "entities.hpp"
+#include "hud.hpp"
 
 using param = Parameters;
 
@@ -49,7 +51,7 @@ public:
     void unload() override;
 
 private:
-    std::shared_ptr<Entity> player;
+    std::shared_ptr<Player> player;
     std::shared_ptr<sf::Texture> player_texture;
     std::shared_ptr<sf::Texture> rock_texture;
     std::shared_ptr<sf::Texture> paper_texture;
@@ -60,11 +62,7 @@ private:
     Camera _camera;
     unsigned currentCameraCenterPoint = 0;
 
-    // Add new hud elements below
-    std::shared_ptr<sf::Font> mainFont;
-    std::shared_ptr<TextComponent> scoreText;
-    std::shared_ptr<TextComponent> hpText;
-
+    std::shared_ptr<Hud> hud;
 };
 
 struct Scenes {

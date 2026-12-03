@@ -10,6 +10,7 @@
 #include <iostream>
 #include <string>
 #include "structures.hpp"
+#include "hud.hpp"
 
 using gs = GameSystem;
 using param = Parameters;
@@ -69,7 +70,7 @@ void MenuScene::unload() {}
 //
 
 void PlayScene::load() {
-  mainFont = std::make_shared<sf::Font>();
+  std::shared_ptr<sf::Font> mainFont = std::make_shared<sf::Font>();
   if (!mainFont->loadFromFile("resources/PolandCannedIntoKaito.ttf")) {
     std::cerr << "Cannot find font file\n";
     return;
@@ -83,44 +84,26 @@ void PlayScene::load() {
     );
   }
 
-  // Create player
-  player_texture = std::make_shared<sf::Texture>();
-  player_texture->loadFromFile("resources/Game/PrettyBadCharacter-cape.png");
+  player = std::make_shared<Player>(
+    &_map,
+    "resources/Game/PrettyBadCharacter-cape.png",
+    100,
+    30,
+    sf::Vector2f(9.5, 7.5)
+  );
 
-  // std::shared_ptr<Entity> player = make_entity();
-  player = make_entity();
-  player->set_position(sf::Vector2f(9.5 * _map.cellSize, 7.5 * _map.cellSize));
-  player->setHealth(100); // Sets player health to 100.
+  // add player to entites to make sure it renders
+  _entities.list.push_back(player);
 
-  auto s = player->add_component<SpriteComponent>();
-  s->set_texure(player_texture);
-  s->get_sprite().setOrigin(player_texture->getSize().x / 2.f,
-                            player_texture->getSize().y / 2.f);
-  s->get_sprite().setScale(param::player_size / player_texture->getSize().x,
-                           param::player_size / player_texture->getSize().y);
+  hud = std::make_shared<Hud>(
+    player,
+    sf::Vector2f(25, 25),
+    28,
+    30,
+    mainFont
+  );
 
-  player->add_component<KeyboardMovementComponent>();
-  player->add_component<PhysicsComponent>(&_map);
-
-  // HUD Loading
-  
-
-  auto hud_ent = make_entity();
-
-  float x = 25;
-  float y = 25;
-  int fontSize = 28;
-  int elementGap = 15;
-
-  scoreText = hud_ent->add_component<TextComponent>(
-      *mainFont,
-      "Score: ", //+ std::to_string(player->checkScore()),
-      fontSize, sf::Color::White, x, y, false, true);
-
-  // Save the text component into hud for now, can expand later
-  hpText = hud_ent->add_component<TextComponent>(
-      *mainFont, "HP: " + std::to_string(player->checkHealth()), fontSize,
-      sf::Color::White, x, y + fontSize + elementGap, false, true);
+  _entities.list.push_back(hud);
 
   // Load enemy textures
   rock_texture = std::make_shared<sf::Texture>();
@@ -255,13 +238,12 @@ void PlayScene::update(const float &dt) {
   }
 
   // Check player health and update hud.
-  if (player && hpText && scoreText) {
+  if (player && hud->isAlive()) {
     int currHealth = player->checkHealth();
-    // int currScore = player->checkScore();
+    int currScore = player->checkScore();
 
-    hpText->updateText("HP: " + std::to_string(currHealth));
-
-    // hud->updateScore("Score: ");
+    hud->updateHealth(currHealth);
+    hud->updateScore(currHealth);
   }
 }
 
