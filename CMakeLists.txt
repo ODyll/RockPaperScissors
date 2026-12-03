@@ -42,6 +42,7 @@ add_library(engine STATIC
     lib/engine/physics.cpp
     lib/engine/camera.cpp
     src/game/map.cpp
+    lib/engine/helper.cpp
 )
 
 target_include_directories(engine

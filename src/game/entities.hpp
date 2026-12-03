@@ -36,12 +36,19 @@ public:
 
   void update(const float &dt) override;
 
+
+  // Handle Score
   int checkScore();
-  int checkHealth();
   void increaseScore(int score);
+
+
+  // Handle health
+  int checkHealth();
   void decreaseHealth(int damage);
 
+  // Weapons
   void changeWeapon(enemyType weapon);
+  enemyType currentWeapon();
 };
 
 class Enemy : public Entity {
@@ -59,6 +66,9 @@ private:
 
   int pHealth = 100;
 
+  // cooldown for attacking
+  float cooldown = 3.f;
+
 public:
   Enemy(Map* map, 
          std::shared_ptr<Player> enemy,
@@ -71,5 +81,8 @@ public:
   void increaseScore();
   void decreaseHealth(int damage);
   void setTexture();
+
+  bool nextToPlayer();
+  bool checkWeapon(enemyType playerWeapon, enemyType target);
 };
 
