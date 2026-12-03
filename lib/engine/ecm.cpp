@@ -82,18 +82,18 @@ void Entity::set_visible(bool visible){
 }
 
 void Entity::setHealth(int health) {
-  if (pHealth < 0) {
+  pHealth = health;
+  if (pHealth <= 0) {
     pHealth = 0;
-  } else {
-    pHealth = health;
+    set_alive(false);
   }
 }
 
 void Entity::takeDamage(int damage) {
-  if (pHealth < 0) {
+  pHealth = pHealth - damage;
+  if (pHealth <= 0) {
     pHealth = 0;
-  } else {
-    pHealth -= damage;
+    set_alive(false);
   }
 }
 

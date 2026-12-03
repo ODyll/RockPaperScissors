@@ -195,7 +195,7 @@ void PlayScene::update(const float &dt) {
     int currScore = player->checkScore();
 
     hud->updateHealth(currHealth);
-    hud->updateScore(currHealth);
+    hud->updateScore(player->checkScore());
   }
 }
 

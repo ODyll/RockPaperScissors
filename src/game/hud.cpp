@@ -10,7 +10,7 @@ Hud::Hud(std::shared_ptr<Player> player, sf::Vector2f position, int fontSize, in
 {
   pScoreText = add_component<TextComponent>(
     *pFont,
-    "Score: ", 
+    "Score: " + std::to_string(scoreValue),
     fontSize, sf::Color::White, pPos.x, pPos.y, false, true
   );
 
