@@ -68,6 +68,19 @@ void Player::update(const float &dt) {
     sf::Vector2f weaponOffset(14.f, 4.f);
     weaponSprite->get_sprite().setPosition(get_position() + weaponOffset);
   }
+
+  if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1)) {
+    changeWeapon(Rock);
+  } 
+
+  if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2)) {
+    changeWeapon(Paper);
+  }
+
+  if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num3)) {
+    changeWeapon(Scissors);
+  }
+
 }
 
 int Player::checkHealth() {
