@@ -153,33 +153,6 @@ void PlayScene::update(const float &dt) {
     _camera.setPosition({centerX, centerY});
   }
 
-  // if (sf::Keyboard::isKeyPressed(sf::Keyboard::R))
-  // {
-  // 	if (!_map.cameraPoints.empty())
-  // 	{
-  // 		_camera.setPosition(_map.cameraPoints[currentCameraCenterPoint]);
-  //
-  // 		currentCameraCenterPoint++;
-  //
-  // 		if (currentCameraCenterPoint >= _map.cameraPoints.size())
-  // 		{
-  // 			currentCameraCenterPoint = 0;
-  // 		}
-  // 	}
-  // }
-
-  // if (sf::Keyboard::isKeyPressed(sf::Keyboard::W) && _camera.position.y >
-  // 0.f) 	_camera.move(0.f, -720.f + _map.cellSize);
-  //
-  // if (sf::Keyboard::isKeyPressed(sf::Keyboard::S) && _camera.position.y <
-  // 720.f) 	_camera.move(0.f, 720.f - _map.cellSize);
-  //
-  // if (sf::Keyboard::isKeyPressed(sf::Keyboard::A) && _camera.position.x >
-  // 0.f) 	_camera.move(-720.f + _map.cellSize, 0.f);
-  //
-  // if (sf::Keyboard::isKeyPressed(sf::Keyboard::D) && _camera.position.x <
-  // 720.f) 	_camera.move(720.f - _map.cellSize, 0.f);
-
   // Helper function for showing character coordinates in terminal
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::Tilde)) {
     sf::Vector2f position = player->get_position();

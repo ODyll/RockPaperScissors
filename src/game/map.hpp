@@ -25,4 +25,6 @@ public:
 	std::vector<sf::Vector2f> cameraPoints;
 	float cellSize;
 	bool isSolid(sf::Vector2f pixelPosition) const;
+	bool isSemiSolid(sf::Vector2f pixelPosition) const;
+	float getCellSize() const;
 };

@@ -24,23 +24,22 @@ void PhysicsComponent::jump() {
 PhysicsComponent::PhysicsComponent(Entity* p, Map* map)
     : _velocity_y(0.0f), _map(map), Component(p) {}
 
+float rDown = param::player_size / 2;
+float rUp = param::player_size / 2 * 0.6;
+float rLeft = param::player_size / 2 * 0.6;
+float rRight = param::player_size / 2 * 0.6;
+
 // Checks if the proposed move is valid.
 bool PhysicsComponent::valid_move(const sf::Vector2f& pos) {
-    float rDown = param::player_size / 2;
-    float rUp = param::player_size / 2 * 0.6;
-    float rLeft = param::player_size / 2 * 0.6;
-    float rRight = param::player_size / 2 * 0.6;
-
-
     sf::Vector2f centre(pos.x, pos.y);
 
     if (
         _map->isSolid({ centre.x - rLeft, centre.y - rUp }) ||
         _map->isSolid({ centre.x + rRight, centre.y - rUp }) ||
-        _map->isSolid({ centre.x - rLeft, centre.y + rDown }) ||
-        _map->isSolid({ centre.x + rRight, centre.y + rDown }) ||
+        _map->isSolid({ centre.x - rLeft, centre.y + rDown -1}) ||
+        _map->isSolid({ centre.x + rRight, centre.y + rDown -1}) ||
         _map->isSolid({ centre.x, centre.y - rUp }) ||
-        _map->isSolid({ centre.x, centre.y + rDown }) ||
+        _map->isSolid({ centre.x, centre.y + rDown -1}) ||
         _map->isSolid({ centre.x - rLeft, centre.y }) ||
         _map->isSolid({ centre.x + rRight, centre.y })
         ) {
@@ -91,8 +90,33 @@ void PhysicsComponent::move(const sf::Vector2f& movement) {
         currentPos.y + movement.y
     );
 
-    if (valid_move(verticalPos)) {
+
+    //Landing logic for semisolids
+    float nextBasePos = verticalPos.y + rDown;
+    float platformTop = 0;
+
+    bool checkSemiSolid = false;
+
+    if (movement.y > 0.0f) {
+        int tileY = static_cast<int>(nextBasePos / _map->getCellSize());
+        platformTop = tileY * _map->getCellSize();
+
+        checkSemiSolid =
+            currentPos.y + rDown <= platformTop &&
+            nextBasePos >= platformTop &&
+            _map->isSemiSolid({ currentPos.x, platformTop });
+    }
+
+    if (checkSemiSolid) {
+        currentPos.y = platformTop - rDown;
+        onGround = true;
+        _velocity_y = 0.0f;
+    }
+
+    //Landing logic for solids
+    else if (valid_move(verticalPos)) {
         currentPos.y = verticalPos.y;
+
         if (movement.y > 0.0f) {
             onGround = false;
         }

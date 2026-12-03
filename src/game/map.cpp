@@ -196,11 +196,18 @@ void Map::Draw()
 }
 
 bool Map::isSolid(sf::Vector2f pixelPosition) const {
-    if (pixelPosition.x < 0.f || pixelPosition.y < 0.f) {
-        return true;
-    }
+    int x = pixelPosition.x / cellSize;
+    int y = pixelPosition.y / cellSize;
+    return grid[x][y] && grid[x][y] <= 3;
+}
+
+bool Map::isSemiSolid(sf::Vector2f pixelPosition) const {
     int x = pixelPosition.x / cellSize;
     int y = pixelPosition.y / cellSize;
 
-    return grid[x][y];
+    return grid[x][y] == 4;
+}
+
+float Map::getCellSize() const {
+    return cellSize;
 }
