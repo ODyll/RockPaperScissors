@@ -1,6 +1,5 @@
 #include <string.h>
 
-
 // Enum to hold enemy types
 enum enemyType { Rock, Paper, Scissors, Boss };
 
@@ -18,7 +17,6 @@ const std::vector<enemyDetails> enemies = {
     {{550.505f, 644.992f}, Paper, 1},
     {{1796.31f, 1244.71f}, Boss, 4},
 };
-
 
 struct gameText {
   std::string txt;
