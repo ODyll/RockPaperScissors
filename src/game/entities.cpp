@@ -79,6 +79,9 @@ void Player::update(const float &dt) {
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num3)) {
     changeWeapon(Scissors);
   }
+
+  if (pHealth <= 0) {
+  }
 }
 
 int Player::checkHealth() { return pHealth; }

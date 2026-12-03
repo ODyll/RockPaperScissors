@@ -18,6 +18,7 @@ using param = Parameters;
 
 std::shared_ptr<Scene> Scenes::menu;
 std::shared_ptr<Scene> Scenes::play;
+std::shared_ptr<Scene> Scenes::ending;
 
 // Handles Main Menu Scene Logic
 void MenuScene::update(const float &dt) {
@@ -162,6 +163,9 @@ void PlayScene::update(const float &dt) {
     player->setHealth(player->checkHealth() - 1);
   }
 
+  Scenes::ending = std::make_shared<EndingScene>();
+  Scenes::ending->load();
+
   // Check player health and update hud.
   if (player && hud->isAlive()) {
     int currHealth = player->checkHealth();
@@ -169,6 +173,10 @@ void PlayScene::update(const float &dt) {
 
     hud->updateHealth(currHealth);
     hud->updateScore(player->checkScore());
+
+    if (player->checkHealth() <= 0) {
+      GameSystem::set_active_scene(Scenes::ending);
+    }
   }
 }
 
@@ -184,6 +192,9 @@ void EndingScene::update(const float &dt) {
   Scene::update(dt);
 
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::Enter)) {
+    Scenes::play = std::make_shared<PlayScene>();
+    Scenes::play->load();
+
     gs::set_active_scene(Scenes::play);
   }
 }

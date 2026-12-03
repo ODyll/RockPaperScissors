@@ -5,6 +5,7 @@
 #include "physics_cmps.hpp"
 #include "graphics_cmps.hpp"
 #include "structures.hpp"
+#include "scenes.hpp"
 
 class Player : public Entity {
 private:
