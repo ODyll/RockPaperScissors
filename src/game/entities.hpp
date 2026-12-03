@@ -8,6 +8,8 @@
 
 class Player : public Entity {
 private:
+  Map* pMap = nullptr;
+
   // Components
   std::shared_ptr<KeyboardMovementComponent> movement;
   std::shared_ptr<sf::Texture> texture;
@@ -18,6 +20,12 @@ private:
 
   int pHealth = 100;
   int pScore = 0;
+
+  // Weapon
+  enemyType pWeapon = Rock;
+
+  std::shared_ptr<sf::Texture> weaponTexture;
+  std::shared_ptr<SpriteComponent> weaponSprite;
 
 public:
   Player(Map* map, 
@@ -32,6 +40,8 @@ public:
   int checkHealth();
   void increaseScore(int score);
   void decreaseHealth(int damage);
+
+  void changeWeapon(enemyType weapon);
 };
 
 class Enemy : public Entity {

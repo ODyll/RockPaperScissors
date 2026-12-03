@@ -6,7 +6,8 @@ Player::Player(Map* map,
          int health,
          int moveSpeed,
          sf::Vector2f spawnPos) 
-        : texture(std::make_shared<sf::Texture>())
+        : pMap(map),
+          texture(std::make_shared<sf::Texture>())
 {
   pHealth = health;
   pMovespeed = moveSpeed;
@@ -18,6 +19,7 @@ Player::Player(Map* map,
   sprite = add_component<SpriteComponent>();
   physicsComp = add_component<PhysicsComponent>(map);
   movement = add_component<KeyboardMovementComponent>();
+  weaponSprite = add_component<SpriteComponent>();
 
   // Setup sprite
   sprite->set_texure(texture);
@@ -28,12 +30,44 @@ Player::Player(Map* map,
                            Parameters::player_size / texture->getSize().y);
 
   // Set spawn position
-  set_position(sf::Vector2f(spawnPos.x * map->cellSize, spawnPos.y * map->cellSize));
+  set_position(sf::Vector2f(spawnPos.x * pMap->cellSize, spawnPos.y * pMap->cellSize));
 
+  changeWeapon(Rock);
+
+}
+
+void Player::changeWeapon(enemyType weapon) {
+  if (weapon == Rock) {
+    weaponTexture = std::make_shared<sf::Texture>();
+    weaponTexture->loadFromFile("resources/Rock.png");
+  } else if (weapon == Paper) {
+    weaponTexture = std::make_shared<sf::Texture>();
+    weaponTexture->loadFromFile("resources/Paper.png");
+  } else if (weapon == Scissors) {
+    weaponTexture = std::make_shared<sf::Texture>();
+    weaponTexture->loadFromFile("resources/Scissors.png");
+  }
+
+  weaponSprite->set_texure(weaponTexture);
+  weaponSprite->get_sprite().setOrigin(texture->getSize().x / 2.f,
+                            texture->getSize().y / 2.f);
+
+  weaponSprite->get_sprite().setScale(texture->getSize().x / 15.f, texture->getSize().y / 15.f);
+
+  // Set spawn position
+
+  // Handle setting position in update
+  pWeapon = weapon;
 }
 
 void Player::update(const float &dt) {
   Entity::update(dt);
+
+  if (weaponSprite) {
+    // Get a relative position 
+    sf::Vector2f weaponOffset(14.f, 4.f);
+    weaponSprite->get_sprite().setPosition(get_position() + weaponOffset);
+  }
 }
 
 int Player::checkHealth() {
