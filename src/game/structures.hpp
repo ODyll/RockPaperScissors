@@ -14,22 +14,21 @@ struct enemyDetails {
 
 // Vector of Enemies
 const std::vector<enemyDetails> enemies = {
-    // Room 1
-    {{192.422f, 644.992f}, Rock, 60, 1},
-    {{550.505f, 644.992f}, Paper, 100, 1},
-    {{101.283f, 485.f}, Rock, 60, 1},
-    {{70.8829f, 205.758f}, Paper, 60, 1},
-    {{844.3f, 245.774f}, Scissors, 60, 1},
-    {{1144.23f, 365.f}, Paper, 60, 1},
-    {{843.004f, 1365.82f}, Scissors, 60, 2},
-    {{1109.02f, 1245.f}, Rock, 60, 2},
-    {{1261.41f, 1085.f}, Paper, 60, 2},
-    {{1351.47f, 245.517f}, Scissors, 60, 2},
-    {{1079.74f, 525.f}, Rock, 60, 2},
-    {{985.168f, 645.656f}, Paper, 2},
-    {{1183.64f, 845.852f}, Scissors, 2},
-    {{932.056f, 965.f}, Rock, 2},
-    {{1796.31f, 1244.71f}, Boss, 500, 4},
+  {{835.307f, 485.f}, Rock, 60, 1},
+  {{1107.19f, 525.f}, Paper, 60, 1},
+  {{1335.f, 445.f}, Scissors, 60, 1},
+  {{1083.85f, 325.989f}, Rock, 60, 1},
+  {{1298.76f, 125.f}, Paper, 60, 1},
+  {{1563.81f, 245.608f}, Scissors, 60, 1},
+  {{1838.71f, 365.f}, Rock, 60, 1},
+  {{2078.48f, 245.692f}, Paper, 60, 1},
+  {{2045.82f, 525.f}, Scissors, 60, 1},
+  {{1660.82f, 645.575f}, Rock, 60, 1},
+  {{1753.28f, 845.f}, Paper, 60, 1},
+  {{1940.11f, 1085.f}, Scissors, 60, 1},
+  {{1629.68f, 1365.93f}, Rock, 60, 1},
+  {{1662.59f, 1205.f}, Paper, 60, 1},
+  {{1950.04f, 1245.f}, Scissors, 60, 1},
 };
 
 struct gameText {
@@ -39,6 +38,8 @@ struct gameText {
 
 // Put game text here
 const std::vector<gameText> gameMessages = {
-  {"1. Rock 2. Paper 3. Scissors" , {425.803f, 200.072f}},
-  {"Don't lose!" , {425.803f, 250.072f}},
+  {"Rock, Paper, Scissors!" , {336.475f, 600.935f}},
+  {"1 = Rock, 2 = Paper, 3 = Scissors" , {457.271f, 360.538f}},
+  {"Good luck!" , {479.78f, 203.767f}},
+  {"You win!" , {2532.62f, 1244.05f}}
 };

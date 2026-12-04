@@ -24,5 +24,5 @@ struct Parameters{
 
     static constexpr bool enabledEnemies = true;
     static constexpr bool doors = false;
-    static constexpr bool debug = true;
+    static constexpr bool debug = false;
 };

@@ -91,11 +91,7 @@ void Entity::setHealth(int health) {
 }
 
 void Entity::takeDamage(int damage) {
-  pHealth = pHealth - damage;
-  if (pHealth <= 0) {
-    pHealth = 0;
-    set_alive(false);
-  }
+  pHealth -= damage;
 }
 
 int Entity::checkHealth() {

@@ -5,7 +5,6 @@
 #include "graphics_cmps.hpp"
 #include "helper.hpp"
 #include "hud.hpp"
-#include "physics_cmps.hpp"
 #include "renderer.hpp"
 #include "structures.hpp"
 #include <cmath>
@@ -83,13 +82,13 @@ void PlayScene::load() {
   for (auto &msg : gameMessages) {
     auto text_ent = make_entity();
     auto text_comp = text_ent->add_component<TextComponent>(
-        *mainFont, msg.txt, 16, sf::Color::White, msg.pos.x, msg.pos.y, true,
+        *mainFont, msg.txt, 18, sf::Color::White, msg.pos.x, msg.pos.y, true,
         false);
   }
 
   player = std::make_shared<Player>(
       &_map, "resources/Game/PrettyBadCharacter-cape.png", 100, 30,
-      sf::Vector2f(9.5, 7.5));
+      sf::Vector2f(9.5, 14.0));
 
   // add player to entites to make sure it renders
   _entities.list.push_back(player);
@@ -102,7 +101,7 @@ void PlayScene::load() {
   sf::Image mapImage;
 
   // Change map here
-  if (!mapImage.loadFromFile("resources/Maps/CoolioMap.png")) {
+  if (!mapImage.loadFromFile("resources/Maps/CoolioMap-Tut.png")) {
     std::cout << "Failed to load map sprite";
     return;
   }
@@ -143,17 +142,18 @@ void PlayScene::update(const float &dt) {
     _camera.setPosition({centerX, centerY});
   }
 
-  // Helper function for showing character coordinates in terminal
-  if (sf::Keyboard::isKeyPressed(sf::Keyboard::Tilde)) {
-    sf::Vector2f position = player->get_position();
+  if (param::debug) {
+    // Helper function for showing character coordinates in terminal
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Tab)) {
+      sf::Vector2f position = player->get_position();
 
-    std::cout << '\n' << "{" << position.x << "f, " << position.y << "f},\n";
+      std::cout << '\n' << "{" << position.x << "f, " << position.y << "f},\n";
+    }
 
-    player->setHealth(player->checkHealth() - 1);
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::K)) {
+      player->decreaseHealth(100);
+    }
   }
-
-  Scenes::ending = std::make_shared<EndingScene>(player);
-  Scenes::ending->load();
 
   // Check player health and update hud.
   if (player && hud->isAlive()) {
@@ -164,6 +164,10 @@ void PlayScene::update(const float &dt) {
     hud->updateScore(player->checkScore());
 
     if (player->checkHealth() <= 0) {
+      _camera.setPosition(sf::Vector2f(param::game_width / 2.f, param::game_height / 2.f));
+      Scenes::ending = std::make_shared<EndingScene>(player);
+      Scenes::ending->load();
+      std::cout << "player has died. ending the game";
       GameSystem::set_active_scene(Scenes::ending);
     }
   }
@@ -177,7 +181,11 @@ void PlayScene::update(const float &dt) {
       }
     }
   }
+
   if (allDead) {
+    _camera.setPosition(sf::Vector2f(param::game_width / 2.f, param::game_height / 2.f));
+    Scenes::ending = std::make_shared<EndingScene>(player);
+    Scenes::ending->load();
     gs::set_active_scene(Scenes::ending);
   }
 }

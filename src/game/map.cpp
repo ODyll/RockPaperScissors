@@ -43,7 +43,7 @@ Map::Map(float cellSize) : cellSize(cellSize), grid()
         return;
     }
 
-    if (!hangingRandomness.loadFromFile("resources/Game/random.png")) {
+    if (!hangingRandomness.loadFromFile("resources/random.png")) {
         std::cout << "Failed to load texture";
         return;
     }
