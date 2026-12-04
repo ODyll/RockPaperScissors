@@ -41,7 +41,7 @@ public:
 	// Used to create the component for an entity
 	explicit EnemyMovementComponent(Entity* p, std::shared_ptr<Entity> player);
 
-	// Timer for jumping peeps
+	// Timer for jumping/passing peeps
 	float timer = 0.f;
 	bool moving = false;
 	float prevDistanceCheck = 0.f;

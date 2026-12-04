@@ -46,9 +46,12 @@ bool PhysicsComponent::valid_move(const sf::Vector2f& pos) {
     return true;
 }
 
-void PhysicsComponent::pass(const sf::Vector2f& pos) {
+void PhysicsComponent::pass() {
     sf::Vector2f currentPos = _parent->get_position();
-    if (_map->isSemiSolid({ currentPos.x, currentPos.y + rDown + 1}) && onGround 
+    if (onGround &&
+        (_map->isSemiSolid({ currentPos.x, currentPos.y + rDown + 1}) 
+        || _map->isSemiSolid({ currentPos.x - rLeft, currentPos.y + rDown + 1 })
+        || _map->isSemiSolid({ currentPos.x + rRight, currentPos.y + rDown + 1 }))
         && !_map->isSolid({currentPos.x, currentPos.y + rDown})
         && !_map->isSolid({ currentPos.x - rLeft, currentPos.y + rDown })
         && !_map->isSolid({ currentPos.x + rRight, currentPos.y + rDown })) {
@@ -118,7 +121,9 @@ void PhysicsComponent::move(const sf::Vector2f& movement) {
         checkSemiSolid =
             currentPos.y + rDown <= platformTop &&
             nextBasePos >= platformTop &&
-            _map->isSemiSolid({ currentPos.x, platformTop });
+            (_map->isSemiSolid({ currentPos.x, platformTop }) ||
+            _map->isSemiSolid({ currentPos.x - rLeft, platformTop }) || 
+            _map->isSemiSolid({ currentPos.x + rRight, platformTop }));
     }
 
     if (checkSemiSolid) {

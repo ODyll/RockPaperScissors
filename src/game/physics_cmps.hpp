@@ -27,7 +27,7 @@ public:
 	// Moves the component's parent.
 	void move(const sf::Vector2f&);
 	//Passes the component through semisolids
-	void pass(const sf::Vector2f&);
+	void pass();
 	// Moves the component's parent.
 	void move(float x, float y);
 	// Component does not need rendered.

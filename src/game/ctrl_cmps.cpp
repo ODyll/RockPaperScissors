@@ -3,6 +3,7 @@
 #include "game_system.hpp"
 #include "physics_cmps.hpp"
 #include "graphics_cmps.hpp"
+#include <cmath>
 
 using gs = GameSystem;
 using param = Parameters;
@@ -26,9 +27,7 @@ void KeyboardMovementComponent::update(const float& dt) {
         _parent->get_components<PhysicsComponent>()[0]->jump();
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::S) || sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
-        _parent->get_components<PhysicsComponent>()[0]->pass({
-
-            });
+        _parent->get_components<PhysicsComponent>()[0]->pass();
     }
     _parent->get_components<PhysicsComponent>()[0]->move(direction * _speed * dt);
 }
@@ -44,7 +43,8 @@ void EnemyMovementComponent::update(const float& dt) {
 
     sf::Vector2f dir(0.0f, 0.0f);
 
-    float e_p_distance = pEnemyTarget->get_position().x - _parent->get_position().x;
+    float e_p_horizontalDistance = pEnemyTarget->get_position().x - _parent->get_position().x;
+    float e_p_verticalDistance = pEnemyTarget->get_position().y - _parent->get_position().y;
 
     auto sprite = _parent->get_components<SpriteComponent>();
 
@@ -53,11 +53,11 @@ void EnemyMovementComponent::update(const float& dt) {
 
     // Handles following logic, sprite flipping
     if (distance > 0.f && distance <= 200.f ) {
-        if (e_p_distance > 3.f)
+        if (e_p_horizontalDistance > 3.f)
         {
             dir.x = 1.0f;
             sprite[0]->flipSprite(1);
-        } else if(e_p_distance < -3.f) {
+        } else if(e_p_horizontalDistance < -3.f) {
             dir.x = -1.0f;
         } else {
             dir.x = 0.f;
@@ -66,23 +66,31 @@ void EnemyMovementComponent::update(const float& dt) {
         dir.x = 0.f;
     };
 
-    // If enemy is moving, start timer to check if they are walking into a wall
-    // They then jump if they move less than 5 pixels in 1 second.
-    if (dir.x != 0.f) {
-        timer += dt;
-
-        if (timer >= 1.0f) {
-            float currentX = _parent->get_position().x;
-            if (currentX - prevDistanceCheck <= 5.0f) {
-                _parent->get_components<PhysicsComponent>()[0]->jump();
-            }
-        }
-
-        moving = true;
-    } else {
+    //Timer and passing through semisolids logic
+    timer += dt;
+    if (timer >= 1.0f) {
         timer = 0.f;
-        prevDistanceCheck = _parent->get_position().x;
+        if (e_p_verticalDistance > 0 &&  distance >= -200.f && distance <= 200.f) {
+            _parent->get_components<PhysicsComponent>()[0]->pass();
+        }
+        // Enemy will try to jump every second if it's running into a wall
+        if (dir.x != 0.f) {
+            float currentX = _parent->get_position().x;
+            if (e_p_verticalDistance < 0) {
+                if (std::abs(currentX - prevDistanceCheck) <= 5.0f) {
+                    _parent->get_components<PhysicsComponent>()[0]->jump();
+                }
+            }
+
+            prevDistanceCheck = currentX;
+            moving = true;
+        }
+        else {
+            prevDistanceCheck = _parent->get_position().x;
+        }
     }
+
+    
 
     _parent->get_components<PhysicsComponent>()[0]->move(dir * _speed * dt);
 }
