@@ -112,8 +112,14 @@ Enemy::Enemy(Map *map, std::shared_ptr<Player> enemyPlayer,
   sprite->get_sprite().setOrigin(texture->getSize().x / 2.f,
                                  texture->getSize().y / 2.f);
 
-  sprite->get_sprite().setScale(Parameters::player_size / texture->getSize().x,
-                                Parameters::player_size / texture->getSize().y);
+  float scaleSize = 0.f;
+  if (pDetails.type == Boss) {
+    scaleSize = Parameters::player_size * 2;
+  } else {
+    scaleSize = Parameters::player_size;
+  }
+  sprite->get_sprite().setScale(scaleSize / texture->getSize().x,
+                                scaleSize / texture->getSize().y);
 
   // Set spawn position
   set_position(pDetails.pos);
@@ -171,6 +177,8 @@ void Enemy::setTexture() {
     texture = std::make_shared<sf::Texture>();
     // texture->loadFromFile("resources/Game/NotSoBadScissors.png");
     texture->loadFromFile("resources/Scissors.png");
+  } else if (pDetails.type == Boss) {
+    texture->loadFromFile("resources/Game/NotBadRock.png");
   }
 }
 

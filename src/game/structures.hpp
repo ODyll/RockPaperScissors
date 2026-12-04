@@ -9,7 +9,7 @@ struct enemyDetails {
   sf::Vector2f pos;
   enemyType type;
   int health;
-  int room;
+  int room; // Not currently used
 };
 
 // Vector of Enemies
