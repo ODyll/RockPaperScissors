@@ -121,9 +121,10 @@ Enemy::Enemy(Map *map, std::shared_ptr<Player> enemyPlayer,
 
 void Enemy::update(const float &dt) {
 
-  if (isDead) {
+  if (pDead) {
     return;
   }
+
   Entity::update(dt);
   // Attacking logic below -> For both player & enemy
 
@@ -143,6 +144,10 @@ void Enemy::update(const float &dt) {
     if (checkWeapon(pTarget->currentWeapon(), pDetails.type)) {
       // Damage to enemy
       pHealth -= 100;
+      if (pHealth <= 0) {
+        pDead = true;
+        sprite->get_sprite().setColor(sf::Color(255, 255, 255, 0));
+      }
       cooldown = 1.5f;
       pTarget->increaseScore(10);
       // Damage to player
@@ -151,15 +156,6 @@ void Enemy::update(const float &dt) {
       cooldown = 1.5f;
     }
   }
-
-  if (pHealth <= 0) {
-    setDead();
-  }
-}
-
-void Enemy::setDead() {
-  isDead = true;
-  sprite->get_sprite().setColor(sf::Color(255, 255, 255, 0));
 }
 
 void Enemy::setTexture() {
@@ -188,4 +184,8 @@ bool Enemy::checkWeapon(enemyType playerWeapon, enemyType target) {
   } else {
     return false;
   }
+}
+
+bool Enemy::isAlive() {
+  return !pDead;
 }

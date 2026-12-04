@@ -6,7 +6,9 @@
 #include "game_parameters.hpp"
 #include "entities.hpp"
 #include "hud.hpp"
+#include <vector>
 
+class Enemy;
 using param = Parameters;
 
 class MenuScene : public Scene {
@@ -28,7 +30,7 @@ private:
 
 class EndingScene : public Scene {
 public:
-    EndingScene() = default;
+    EndingScene(std::shared_ptr<Player> player);
     void update(const float& dt) override;
     void render() override;
     void load() override;
@@ -39,6 +41,7 @@ private:
     // std::shared_ptr<sf::Font> subFont;
     std::shared_ptr<TextComponent> title;
     // std::shared_ptr<TextComponent> options;
+    int pScore = 0;
 };
 
 class PlayScene : public Scene {
@@ -57,7 +60,8 @@ private:
     std::shared_ptr<sf::Texture> paper_texture;
     std::shared_ptr<sf::Texture> scissors_texture;
     std::shared_ptr<sf::Texture> boss_texture;
-        
+    std::vector<std::shared_ptr<Enemy>> allEnemies;
+
     Map _map;
     Camera _camera;
     unsigned currentCameraCenterPoint = 0;

@@ -4,14 +4,14 @@
 #include "game_parameters.hpp"
 #include "graphics_cmps.hpp"
 #include "helper.hpp"
+#include "hud.hpp"
 #include "physics_cmps.hpp"
 #include "renderer.hpp"
+#include "structures.hpp"
 #include <cmath>
 #include <iostream>
 #include <memory>
 #include <string>
-#include "structures.hpp"
-#include "hud.hpp"
 
 using gs = GameSystem;
 using param = Parameters;
@@ -50,7 +50,8 @@ void MenuScene::load() {
   bg_comp->set_texure(bgTexture);
   bg_comp->get_sprite().setOrigin(bgTexture->getSize().x / 2.f,
                                   bgTexture->getSize().y / 2.f);
-  bg_ent->set_position(sf::Vector2f(param::game_width / 2.f, param::game_height / 2.f));
+  bg_ent->set_position(
+      sf::Vector2f(param::game_width / 2.f, param::game_height / 2.f));
 
   auto title_ent = make_entity();
   auto title_comp = title_ent->add_component<TextComponent>(
@@ -79,31 +80,21 @@ void PlayScene::load() {
   }
 
   // Game text -> Marker
-  for (auto& msg: gameMessages) {
+  for (auto &msg : gameMessages) {
     auto text_ent = make_entity();
     auto text_comp = text_ent->add_component<TextComponent>(
-      *mainFont, msg.txt, 16, sf::Color::White, msg.pos.x, msg.pos.y, true, false
-    );
+        *mainFont, msg.txt, 16, sf::Color::White, msg.pos.x, msg.pos.y, true,
+        false);
   }
 
   player = std::make_shared<Player>(
-    &_map,
-    "resources/Game/PrettyBadCharacter-cape.png",
-    100,
-    30,
-    sf::Vector2f(9.5, 7.5)
-  );
+      &_map, "resources/Game/PrettyBadCharacter-cape.png", 100, 30,
+      sf::Vector2f(9.5, 7.5));
 
   // add player to entites to make sure it renders
   _entities.list.push_back(player);
 
-  hud = std::make_shared<Hud>(
-    player,
-    sf::Vector2f(25, 25),
-    28,
-    30,
-    mainFont
-  );
+  hud = std::make_shared<Hud>(player, sf::Vector2f(25, 25), 28, 30, mainFont);
 
   _entities.list.push_back(hud);
 
@@ -121,12 +112,10 @@ void PlayScene::load() {
   if (param::enabledEnemies) {
     // Load enemies -> Can improve this, as all enemies are the same currently
     for (auto &info : enemies) {
-      std::shared_ptr<Enemy> enemy = std::make_shared<Enemy>(
-        &_map,
-        player,
-        info
-      );
+      std::shared_ptr<Enemy> enemy =
+          std::make_shared<Enemy>(&_map, player, info);
 
+      allEnemies.push_back(enemy);
       _entities.list.push_back(enemy);
     }
   }
@@ -163,7 +152,7 @@ void PlayScene::update(const float &dt) {
     player->setHealth(player->checkHealth() - 1);
   }
 
-  Scenes::ending = std::make_shared<EndingScene>();
+  Scenes::ending = std::make_shared<EndingScene>(player);
   Scenes::ending->load();
 
   // Check player health and update hud.
@@ -178,6 +167,19 @@ void PlayScene::update(const float &dt) {
       GameSystem::set_active_scene(Scenes::ending);
     }
   }
+
+  bool allDead = true;
+  // Block for ending game if all enemies die
+  if (allEnemies.size() > 0) {
+    for (auto enemy : allEnemies) {
+      if (enemy->isAlive()) {
+        allDead = false;
+      }
+    }
+  }
+  if (allDead) {
+    gs::set_active_scene(Scenes::ending);
+  }
 }
 
 void PlayScene::render() {
@@ -185,6 +187,10 @@ void PlayScene::render() {
   _map.Draw();
 
   Scene::render();
+}
+
+EndingScene::EndingScene(std::shared_ptr<Player> player) {
+  pScore = player->checkScore();
 }
 
 // Handles Main Menu Scene Logic
@@ -219,6 +225,12 @@ void EndingScene::load() {
   auto text_comp = text_ent->add_component<TextComponent>(
       *font, "Game Over!", 45, sf::Color::Red, param::game_width / 2.f,
       param::game_height / 2.f, true);
+
+  auto score_ent = make_entity();
+  auto score_comp = score_ent->add_component<TextComponent>(
+      *font, std::to_string(pScore) + " points", 45, sf::Color::Red, param::game_width / 2.f,
+      param::game_height / 2.f + 50, true);
+
 
   // Makes press to start
   auto prompt_ent = make_entity();
