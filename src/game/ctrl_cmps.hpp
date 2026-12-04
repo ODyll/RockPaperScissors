@@ -30,6 +30,8 @@ protected:
 public:
 	// Will check the keyboard and move the component's parent.
 	void update(const float&) override;
+	//Makes the component pass through a semisolid
+	void pass();
 	// Moves the component's parent.
 	void move(const sf::Vector2f&);
 	// Moves the component's parent.

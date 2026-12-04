@@ -104,7 +104,9 @@ Enemy::Enemy(Map *map, std::shared_ptr<Player> enemyPlayer,
 
   // Create all player components and bind to mvs
   sprite = add_component<SpriteComponent>();
-  physicsComp = add_component<PhysicsComponent>(map);
+  physicsComp = add_component<PhysicsComponent>(
+      map, pDetails.type == Boss ? 2.0f : 1.0f
+  );;
   movement = add_component<EnemyMovementComponent>(pTarget);
 
   // Setup sprite

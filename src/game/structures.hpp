@@ -29,6 +29,7 @@ const std::vector<enemyDetails> enemies = {
   {{1629.68f, 1365.93f}, Rock, 60, 1},
   {{1662.59f, 1205.f}, Paper, 60, 1},
   {{1950.04f, 1245.f}, Scissors, 60, 1},
+  //{{2732.62f, 1244.05f}, Boss, 60, 1}
 };
 
 struct gameText {

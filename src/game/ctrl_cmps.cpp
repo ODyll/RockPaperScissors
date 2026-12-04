@@ -22,10 +22,14 @@ void KeyboardMovementComponent::update(const float& dt) {
         direction.x += 1.0f;
         sprite[0]->flipSprite(1);
     }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space) || sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space) || sf::Keyboard::isKeyPressed(sf::Keyboard::Up) || sf::Keyboard::isKeyPressed(sf::Keyboard::W)) {
         _parent->get_components<PhysicsComponent>()[0]->jump();
     }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::S) || sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+        _parent->get_components<PhysicsComponent>()[0]->pass({
 
+            });
+    }
     _parent->get_components<PhysicsComponent>()[0]->move(direction * _speed * dt);
 }
 
